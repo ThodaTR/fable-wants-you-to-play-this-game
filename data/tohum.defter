@@ -1,0 +1,258 @@
+{
+	"author": "Fable",
+	"entries": [
+		{
+			"author": "Fable",
+			"line": "Herkes kendininkini kayıttan dinleyince yadırgıyor; demek içeriden başka bir şey duyuluyormuş.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"mırıl",
+					"kulak",
+					"=ses",
+					"sesi",
+					"sesl",
+					"sese"
+				],
+				"id": "mırıltı",
+				"name": "mırıltı",
+				"shape": "dalga",
+				"task": "Kulaklarını kapat ve mırıldan."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Kimse kendini gıdıklayamazmış; beden kendini tanıyormuş. Bunda bir an tanımıyor olmalı.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"ense",
+					"=el",
+					"eli",
+					"elde",
+					"elin",
+					"elim",
+					"elle",
+					"=su",
+					"suyu",
+					"suya",
+					"suda",
+					"suyl",
+					"sula",
+					"dokun"
+				],
+				"id": "ense",
+				"name": "ense",
+				"shape": "kavis",
+				"task": "Elini soğuk suda tut, sonra o elle ensene dokun."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Sıkılana uzun, sevinene kısa geldiği yazılmış; kendi başına ne kadar olduğunu yazan yok.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"bekle",
+					"saat",
+					"dakika",
+					"süre",
+					"zaman"
+				],
+				"id": "bekleyiş",
+				"name": "bekleyiş",
+				"shape": "cember",
+				"task": "Saate bakmadan bir dakikanın geçmesini bekle."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "En çok fırından çıktığı an yazılmış; yarısına gelindiğinde ne olduğunu anlatan çıkmamış.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"ekmek",
+					"dilim",
+					"lokma",
+					"koku",
+					"kokl"
+				],
+				"id": "ekmek",
+				"name": "ekmek",
+				"shape": "somun",
+				"task": "Bir dilim ekmeği kokla, sonra ye; ikinci lokmaya dikkat et."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Bunu yaşayan cümlesini yarıda kesiyor; yazılanların hepsi sonradan, oturunca yazılmış.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"merdiven",
+					"nefes",
+					"basamak",
+					"soluk"
+				],
+				"id": "merdiven",
+				"name": "merdiven",
+				"shape": "basamak",
+				"task": "Nefes nefese kalana kadar merdiven çık."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Bütün gün taşınan bir yük varmış ve ancak bırakılınca fark ediliyormuş.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"zemin",
+					"=yer",
+					"yere",
+					"yerd",
+					"sırt",
+					"uzan",
+					"tavan",
+					"yukarı"
+				],
+				"id": "zemin",
+				"name": "zemin",
+				"shape": "yatay",
+				"task": "Yere sırtüstü uzan, yukarı bak."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Adı \"hiçbir şey yok\" demek, ama içine giren herkes bir şeyler sayıp dökmüş.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"sessiz",
+					"dinle",
+					"=göz",
+					"gözl",
+					"gözü"
+				],
+				"id": "sessizlik",
+				"name": "sessizlik",
+				"shape": "aralik",
+				"task": "Gözlerini kapat, bir dakika yalnız dinle."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Taşa değen parmağı yalnız parmak bilir; bunda karşı taraf da bilirmiş.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"canlı",
+					"dokun",
+					"kedi",
+					"köpek",
+					"yaprak"
+				],
+				"id": "canlı",
+				"name": "canlı",
+				"shape": "kivrim",
+				"task": "Canlı bir şeye dokun: kedi, köpek ya da yaprak."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Tartıya konsa hiçbir şey göstermez, ama kediler bile onun düştüğü yeri bulup yatarmış.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"ışık",
+					"güneş",
+					"lamba",
+					"=ten",
+					"teni",
+					"tend"
+				],
+				"id": "ışık",
+				"name": "ışık",
+				"shape": "huzme",
+				"task": "Işığın tenine değdiği bir yerde dur."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Kimse yapmaya karar vermiyor; sabah kendi geliyor, bitince de herkes aynı sesi çıkarıyormuş.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"gerin",
+					"beden"
+				],
+				"id": "gerinme",
+				"name": "gerinme",
+				"shape": "yay",
+				"task": "Bütün bedeninle gerin."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Ağızdan sonrasını kimse yazmamış; bir yerden sonra insan onu izleyemiyor, yalnız gittiğini biliyor olmalı.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"=su",
+					"suyu",
+					"suya",
+					"suda",
+					"suyl",
+					"sula",
+					"bardak",
+					"=iç",
+					"içi",
+					"içme",
+					"içti",
+					"içer",
+					"içil",
+					"yavaş",
+					"yut"
+				],
+				"id": "su",
+				"name": "su",
+				"shape": "damla",
+				"task": "Bir bardak suyu çok yavaş iç."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Çoktan bitmiş bir şeyin parmaklarda bir süre daha sürdüğü, sonra bir gün başka yerde geri geldiği yazılı.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"kabuk",
+					"meyve",
+					"=soy",
+					"soyd",
+					"soyu",
+					"soym",
+					"soya",
+					"koku",
+					"kokl",
+					"portakal",
+					"mandalina",
+					"=el",
+					"eli",
+					"elde",
+					"elin",
+					"elim",
+					"elle"
+				],
+				"id": "kabuk",
+				"name": "kabuk",
+				"shape": "sarmal",
+				"task": "Bir meyveyi elinle soy; yedikten sonra elini kokla."
+			}
+		}
+	],
+	"given_thing": null,
+	"id": "fab1e00000000001",
+	"sealed_at": "2026-12-07T00:00:00",
+	"started_at": "2026-12-07T00:00:00",
+	"version": 1
+}

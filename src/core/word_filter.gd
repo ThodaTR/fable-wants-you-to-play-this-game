@@ -1,0 +1,169 @@
+class_name WordFilter
+extends RefCounted
+## Matches words against banned forms (exact-only or prefix with consonant softening).
+
+# Each matcher: { "prefix": bool, "variants": PackedStringArray, "folded": PackedStringArray }
+# (variants lowered; folded = the same variants run through Turkish.fold)
+var _matchers: Array[Dictionary] = []
+
+
+static func parse_forms(text: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for raw_line in text.split("\n", false):
+		var line: String = raw_line.strip_edges()
+		if line.begins_with("#"):
+			continue
+		for part in line.split(" ", false):
+			var tok: String = part.strip_edges()
+			if tok != "":
+				out.append(tok)
+	return out
+
+
+static func _variants(lowered: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray([lowered])
+	if lowered.length() < 2:
+		return out
+	var head: String = lowered.substr(0, lowered.length() - 1)
+	match lowered[lowered.length() - 1]:
+		"k":
+			if lowered.ends_with("nk"):
+				out.append(head + "g")
+			else:
+				out.append(head + "ğ")
+		"p":
+			out.append(head + "b")
+		"ç":
+			out.append(head + "c")
+		"t":
+			out.append(head + "d")
+	return out
+
+
+static func _fold_all(vs: PackedStringArray) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for v in vs:
+		out.append(Turkish.fold(v))
+	return out
+
+
+func _init(forms: PackedStringArray) -> void:
+	for form in forms:
+		var f: String = form.strip_edges()
+		var exact: bool = false
+		if f.begins_with("="):
+			exact = true
+			f = f.substr(1)
+		elif f.length() <= 3:
+			exact = true
+		if f == "":
+			continue
+		var low: String = Turkish.lower(f)
+		if exact:
+			var ex: PackedStringArray = PackedStringArray([low])
+			_matchers.append({ "prefix": false, "variants": ex, "folded": _fold_all(ex) })
+		else:
+			var vs: PackedStringArray = _variants(low)
+			_matchers.append({ "prefix": true, "variants": vs, "folded": _fold_all(vs) })
+
+
+func is_banned(word: String) -> bool:
+	var w: String = Turkish.lower(word)
+	for m in _matchers:
+		var variants: PackedStringArray = m["variants"]
+		for v in variants:
+			if m["prefix"]:
+				if w.begins_with(v):
+					return true
+			elif w == v:
+				return true
+	return false
+
+
+func is_banned_folded(word: String) -> bool:
+	var w: String = Turkish.fold(word)
+	for m in _matchers:
+		var folded: PackedStringArray = m["folded"]
+		for v in folded:
+			if m["prefix"]:
+				if w.begins_with(v):
+					return true
+			elif w == v:
+				return true
+	return false
+
+
+const _IGNORED: Array[int] = [0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x00AD]
+
+
+static func _compose(base: String, mark: int) -> String:
+	match mark:
+		0x327:
+			match base:
+				"s": return "ş"
+				"S": return "Ş"
+				"c": return "ç"
+				"C": return "Ç"
+		0x306:
+			match base:
+				"g": return "ğ"
+				"G": return "Ğ"
+		0x308:
+			match base:
+				"o": return "ö"
+				"O": return "Ö"
+				"u": return "ü"
+				"U": return "Ü"
+		0x307:
+			if base == "I":
+				return "İ"
+	return ""
+
+
+## Drops invisible characters and composes decomposed letters. Returns the
+## normalized text plus, per normalized char, its start/end in the original.
+static func _normalize(line: String) -> Dictionary:
+	var text: String = ""
+	var starts: PackedInt32Array = PackedInt32Array()
+	var ends: PackedInt32Array = PackedInt32Array()
+	for i in line.length():
+		var code: int = line.unicode_at(i)
+		if code in _IGNORED:
+			continue
+		if text != "" and (code == 0x327 or code == 0x306 or code == 0x308 or code == 0x307):
+			var composed: String = _compose(text[text.length() - 1], code)
+			if composed != "":
+				text = text.substr(0, text.length() - 1) + composed
+				ends[ends.size() - 1] = i + 1
+				continue
+		text += line[i]
+		starts.append(i)
+		ends.append(i + 1)
+	return { "text": text, "starts": starts, "ends": ends }
+
+
+func banned_spans(line: String) -> Array[Vector2i]:
+	var norm: Dictionary = _normalize(line)
+	var text: String = norm["text"]
+	var starts: PackedInt32Array = norm["starts"]
+	var ends: PackedInt32Array = norm["ends"]
+	var ascii_mode: bool = not Turkish.has_turkish_letter(text)
+	var spans: Array[Vector2i] = []
+	for w in Turkish.words(text):
+		var hit: bool = is_banned_folded(w["text"]) if ascii_mode else is_banned(w["text"])
+		if hit:
+			spans.append(Vector2i(starts[w["start"]], ends[w["end"] - 1]))
+	return spans
+
+
+func strip_banned(line: String) -> String:
+	var spans: Array[Vector2i] = banned_spans(line)
+	var out: String = ""
+	var pos: int = 0
+	for sp in spans:
+		out += line.substr(pos, sp.x - pos)
+		pos = sp.y
+	out += line.substr(pos)
+	while out.contains("  "):
+		out = out.replace("  ", " ")
+	return out.strip_edges()

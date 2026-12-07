@@ -1,0 +1,53 @@
+# Hazır sıfatlar: her şey için yasak kelimeler.
+# Yazım: "=" tam kelime; üç harf ve altı tam kelime; dört harf ve üstü kelime başı.
+# Sonu k/p/ç/t olan biçimin yumuşamış hali (ğ/b/c/d) kendiliğinden yakalanır.
+
+# ısı
+sıcak sıcac
+soğuk soğu
+ılık
+serin
+
+# tat
+tuzlu
+tatlı tatsız
+ekşi
+=acı acıs acıy acım
+lezzet
+nefis
+
+# doku
+yumuşa
+=sert =serti sertt sertl sertç sertm
+ıslak ıslan
+=kuru kurud kuruy
+pürüz
+kaygan
+keskin
+
+# ağırlık
+ağır
+hafif
+
+# ışık ve ses
+parlak parla
+karanlı
+aydınl
+sessiz
+gürültü
+
+# hüküm
+güzel
+=hoş hoşu
+=iyi iyiy iyil
+kötü
+taze
+rahat
+huzur
+ferah
+harika
+muhteşem
+
+# anlatamayınca sığınılanlar
+garip
+tuhaf

@@ -1,0 +1,41 @@
+extends RefCounted
+
+func run(t) -> void:
+	t.eq("id lower", "kırmızı balon", Thing.make_id("Kırmızı  BALON"))
+	t.eq("id I", "ışık", Thing.make_id("IŞIK"))
+	t.eq("id İ", "iğne", Thing.make_id("İĞNE"))
+	t.eq("id trim+tabs", "a b", Thing.make_id("  a \t b  ".replace("\t", " ")))
+	var th: Thing = Thing.create("Elma  Ağacı", "görev", PackedStringArray(["a"]), "sh")
+	t.eq("create id", "elma ağacı", th.id)
+	var back: Thing = Thing.from_dict(th.to_dict())
+	t.ok("roundtrip not null", back != null)
+	if back:
+		t.eq("roundtrip name", "Elma  Ağacı", back.name)
+		t.eq("roundtrip id", "elma ağacı", back.id)
+		t.eq("roundtrip banned", ["a"], Array(back.banned))
+		t.eq("roundtrip shape", "sh", back.shape)
+
+	t.ok("from_dict non-dict", Thing.from_dict("x") == null)
+	t.ok("from_dict null", Thing.from_dict(null) == null)
+	t.ok("no name", Thing.from_dict({}) == null)
+	t.ok("name int", Thing.from_dict({"name": 5}) == null)
+	t.ok("empty name", Thing.from_dict({"name": "  "}) == null)
+	t.ok("name 40 ok", Thing.from_dict({"name": "a".repeat(40)}) != null)
+	t.ok("name 41 rejected", Thing.from_dict({"name": "a".repeat(41)}) == null)
+	t.ok("task 160 ok", Thing.from_dict({"name": "a", "task": "x".repeat(160)}) != null)
+	t.ok("task 161 rejected", Thing.from_dict({"name": "a", "task": "x".repeat(161)}) == null)
+	t.ok("shape 41 rejected", Thing.from_dict({"name": "a", "shape": "x".repeat(41)}) == null)
+	t.ok("banned not array", Thing.from_dict({"name": "a", "banned": "x"}) == null)
+	t.ok("banned elem int", Thing.from_dict({"name": "a", "banned": [1]}) == null)
+	t.ok("banned 32 ok", Thing.from_dict({"name": "a", "banned": range(32).map(func(i): return "f%d" % i)}) != null)
+	t.ok("banned 33 rejected", Thing.from_dict({"name": "a", "banned": range(33).map(func(i): return "f%d" % i)}) == null)
+	t.ok("form 41 rejected", Thing.from_dict({"name": "a", "banned": ["x".repeat(41)]}) == null)
+	t.ok("form 40 ok", Thing.from_dict({"name": "a", "banned": ["x".repeat(40)]}) != null)
+	var c: Thing = Thing.from_dict({"name": "a\u0001b\u200Fc\u202Ed", "task": "t\u0000\u007F", "unknown": 1, "extra": {"z": 2}})
+	t.ok("control stripped not null", c != null)
+	if c:
+		t.eq("control stripped name", "abcd", c.name)
+		t.eq("control stripped task", "t", c.task)
+	var d: Thing = Thing.from_dict({"name": "a", "banned": ["", "  ", "x\n"]})
+	if d:
+		t.eq("empty forms dropped", ["x"], Array(d.banned))
