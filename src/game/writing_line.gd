@@ -22,16 +22,21 @@ var last_drops: Array[Dictionary] = []
 ## Optional width check: (String) -> bool. Text that does not fit is refused.
 var fits: Callable = Callable()
 
-static var _adjectives: PackedStringArray = PackedStringArray()
-
-
 func _init(word_filter: WordFilter) -> void:
 	filter = word_filter
 
 
-## Filter for one thing: its name, its banned forms and the ready-made adjectives.
+## Filter for one thing: its name, its banned forms and the ready-made adjectives of the
+## player's pack. A thing from a notebook in another language is filtered as the player's pack
+## knows it; a thing the pack does not know keeps its own forms, matched under the rules of the
+## language it was written in, while the adjectives keep the player's rules (spec 9a).
 static func for_thing(thing: Thing) -> WritingLine:
-	return WritingLine.new(WordFilter.new(forms_for(thing, adjectives())))
+	var pack: LangPack = LangPack.current()
+	var local: Thing = LangPack.local(thing)
+	if local != thing or thing.lang == "" or thing.lang == pack.code:
+		return WritingLine.new(pack.filter(forms_for(local, adjectives())))
+	var own: WordFilter = WordFilter.new(forms_for(thing, PackedStringArray()), LangPack.rules_for(thing.lang))
+	return WritingLine.new(own.also(pack.filter(adjectives())))
 
 
 static func forms_for(thing: Thing, adjective_forms: PackedStringArray) -> PackedStringArray:
@@ -43,15 +48,9 @@ static func forms_for(thing: Thing, adjective_forms: PackedStringArray) -> Packe
 	return forms
 
 
+## The ready-made adjectives of the player's pack (Turkish: ADJECTIVES_FILE).
 static func adjectives() -> PackedStringArray:
-	if _adjectives.is_empty():
-		var f: FileAccess = FileAccess.open(ADJECTIVES_FILE, FileAccess.READ)
-		if f == null:
-			push_error("cannot read %s" % ADJECTIVES_FILE)
-			return _adjectives
-		_adjectives = WordFilter.parse_forms(f.get_as_text())
-		f.close()
-	return _adjectives
+	return LangPack.current().adjectives()
 
 
 ## Takes the whole typed text. Applies the length/width limit (a refused edit keeps the old
@@ -122,10 +121,9 @@ static func _clean(s: String) -> String:
 	return out
 
 
-## Characters that take no room and carry no letter (spec 8: not content).
+## Characters that take no room and carry no letter (spec 8: not content); Thing's list.
 static func is_zero_width(code: int) -> bool:
-	return code == 0x200B or code == 0x200C or code == 0x200D or code == 0x2060 \
-			or code == 0xFEFF or code == 0x00AD
+	return Thing.is_invisible(code)
 
 
 static func _only_zero_width(s: String) -> bool:

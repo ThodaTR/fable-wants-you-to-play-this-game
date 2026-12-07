@@ -9,6 +9,7 @@ extends Node
 ##   until <key> <value> [timeout]  wait until debug_state()[key] reads <value>
 ##   type <text>  type characters, "_" for a space (unicode key events) | pen  click the pen on the task screen
 ##   drop <path>  drop a file on the window | exported <i> <png>  copy the i-th exported file
+##   lang <code>  click a language's name on the first-launch screen
 ## Keys: left right up down w a s d enter space escape.
 
 const KEYS: Dictionary = {
@@ -28,6 +29,16 @@ const GROUP: StringName = &"self_play"
 var main: Main = null
 var script_path: String = ""
 var _stopped: bool = false
+
+
+## Starts the script once per run (under `main`, so it lives through the language choice).
+static func start(main_node: Main, path: String) -> void:
+	if not main_node.get_tree().get_nodes_in_group(GROUP).is_empty():
+		return
+	var sp: SelfPlay = SelfPlay.new()
+	sp.main = main_node
+	sp.script_path = path
+	main_node.add_child(sp)
 
 
 func _ready() -> void:
@@ -103,6 +114,11 @@ func _run() -> void:
 				await _until(a[1], a[2], a[3].to_float() if a.size() > 3 else 30.0)
 			"type":
 				await _type(line.substr(5).replace("_", " "))
+			"lang": # lang <code>: click that language's name on the first-launch screen
+				if main.language != null:
+					var xy: Variant = main.language.debug_points().get(a[1])
+					if xy != null:
+						_click(Vector2(xy[0], xy[1]))
 			"pen":
 				if main.task_screen != null:
 					_click(main.task_screen.pen_point())

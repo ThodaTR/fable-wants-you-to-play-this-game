@@ -3,8 +3,9 @@ extends Calligram
 ## "bir yabancı": an upright stacked word standing for one notebook entry. Once spoken to it
 ## reads "bir tanıdık" (spec 3). `home` is the thing id it was laid out for (Round's key).
 
-const TEXT: String = "bir yabancı"
-const TEXT_KNOWN: String = "bir tanıdık"
+## Pack keys of the two words ("bir yabancı", "bir tanıdık" in Turkish).
+const TEXT: String = "stranger"
+const TEXT_KNOWN: String = "acquaintance"
 const FONT_SIZE: int = 28
 ## Draw order on the page (spec 3a: people always sit on clean paper): world letters 0,
 ## strangers 1, "ben" 2, what is said 3.
@@ -24,7 +25,7 @@ static func make(for_entry: Entry, home_id: String = "", is_known: bool = false)
 	s.entry = for_entry
 	s.home = home_id
 	var w: WordNode = WordNode.new()
-	w.text = TEXT
+	w.text = LangPack.text(TEXT)
 	w.font_size = FONT_SIZE
 	w.stacked = true
 	s.add_word(w)
@@ -48,7 +49,7 @@ func _exit_tree() -> void:
 
 func set_known(value: bool) -> void:
 	known = value
-	words[0].text = TEXT_KNOWN if value else TEXT
+	words[0].text = LangPack.text(TEXT_KNOWN if value else TEXT)
 
 
 ## Size of the standing word (width, height) before it is placed. The longer of both texts.

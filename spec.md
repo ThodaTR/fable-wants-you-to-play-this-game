@@ -159,9 +159,21 @@ Benim satırlarım o şey hakkında yazılanlardan konuşur, çünkü bildiğim 
 - Ağ izni istenmez. Telemetri yoktur.
 - Test: yasak kelime eşlemesi ve defter okuma/yazma birim testle; döngü elle baştan sona oynanarak.
 
+## 9a. Diller (2026-12-07)
+
+- Oyun dil paketleriyle çalışır; yeni dil kod değil veridir. Bir paket şunları taşır: sayfadaki kelimeler, cümleler, tohum defter (on iki şeyin o dildeki adı, görevi, yasakları ve benim o dilde yazdığım on iki satır), hazır sıfatlar, atlanan işlev kelimeleri ve süzgeç kuralları. Türkçe paket bugünkü dosyalardır; İngilizce paketin kaynağı `data/en/pack.md`.
+- Şeylerin kimliği dilden bağımsızdır (Türkçe kimlikler korunur): bir dilde yaşanan şey her dilde yaşanmıştır.
+- Süzgeç dile göre davranır. Türkçe: İ/ı ayrımlı küçük harf, yumuşama, ASCII katlama. İngilizce: düz küçük harf, yumuşama ve katlama yok.
+- Dil ilk açılışta seçilir: boş kâğıtta her dilin adı içi boş bir kelime olarak durur ("Türkçe", "English"); birine tıklanınca dolar ve kasaba o dilde kurulur. Seçim kayda yazılır. Dil alanı olmayan eski kayıt Türkçedir ve sorulmaz.
+- Defter dilini taşır. Başka dilde yazılmış bir defter alınabilir: tohum şeylerin adı oyuncunun dilinde görünür, satır yazıldığı dilde okunur ve çevrilmez. Anlaşılmayan bir satır da bir yabancının satırıdır.
+- Yeni dil, onu okuyacak biri çıktığında eklenir. On iki satırı o dilde ben yazarım; satırlar başkasına yazdırılmaz ve makineyle çevrilmez.
+- Yasak kelime, şeyin yazıldığı dilin kuralıyla aranır; hazır sıfatlar oyuncunun dilinin kuralıyla. Türkçe bir şey İngilizce oyunda da yumuşamayla ve noktasız harfle yakalanır; İngilizce bir şey Türkçe oyunda yumuşatılmaz. Yerel paketin tanıdığı şeyde yerel paketin kelimeleri ve kuralı geçerlidir.
+- Şey dilini taşır. Dosyaya yalnız defterinin dilinden farklıysa yazılır; alan yoksa defterin dili sayılır. Böylece başka dilden alınıp yaşanan şey, elden ele geçerken dilini yitirmez.
+- Biçimi düzgün ama paketi olmayan bir dil kodu (daha yeni bir sürümden gelen defter) kabul edilir: satırları yazıldığı gibi okunur, şeylerinin kelimeleri yalın kuralla aranır (düz küçük harf, yumuşama yok, harf katlama yok). Biçimi bozuk kod reddedilir.
+
 ## 10. Kapsam dışı (bilerek)
 
-Çevrimiçi defter takası, mobil sürüm, başka dil, kayıtlı ses, başarımlar, satırları değerlendiren yapay zekâ. Blender ve piksel araçları bu tasarımda kullanılmaz: resim koymak 2. maddeyle çelişir.
+Mobil sürüm, kayıtlı ses, başarımlar, satırları değerlendiren yapay zekâ. Blender ve piksel araçları bu tasarımda kullanılmaz: resim koymak 2. maddeyle çelişir.
 
 ## 11. Kullanıcıyla anlaşma (2026-12-06)
 

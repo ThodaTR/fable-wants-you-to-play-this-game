@@ -1,0 +1,82 @@
+{
+	"code": "en",
+	"name": "English",
+	"filter": {
+		"lower": "plain",
+		"soften": false,
+		"fold": false
+	},
+	"seed": "tohum.defter",
+	"adjectives": "hazir-sifatlar.txt",
+	"function_word_max": 2,
+	"function_words": [
+		"the",
+		"and",
+		"with",
+		"this",
+		"that",
+		"for",
+		"like",
+		"very",
+		"after",
+		"before",
+		"until",
+		"every",
+		"but",
+		"also",
+		"more",
+		"your",
+		"you",
+		"then",
+		"some",
+		"one"
+	],
+	"words": {
+		"player": "me",
+		"stranger": "a stranger",
+		"acquaintance": "someone",
+		"sea": "sea",
+		"sky": "sky",
+		"slope": "slope",
+		"gull": "gull",
+		"tree": "tree",
+		"house": "house",
+		"going": "I'm going",
+		"cannot": "I can't do this",
+		"tired": "I'm tired",
+		"pen": "pen",
+		"sleep": "sleep"
+	},
+	"sentences": {
+		"hint": "Click or press the arrow keys; walk to someone.",
+		"question": "Would you tell me one small thing worth living for the first time?",
+		"which": "Which one? Walk, show me.",
+		"right": "Yes, this.",
+		"wrong": "No. I couldn't tell either, the first time I heard it.",
+		"never_mind": "That's all right.",
+		"nothing_else": "I know nothing else.",
+		"no_line": "Nobody has written about this yet. You will write the first line.",
+		"where": "Where in you did it happen?",
+		"returned": "And you? Would you tell me one small thing worth living for the first time?",
+		"name_question": "What is it called, in one word?",
+		"sleep_say": "One thing is left: sleep.",
+		"whose": "Whose notebook is this?",
+		"unnamed": "unnamed",
+		"here_1": "Your notebook is here:",
+		"here_2": "Give it to someone.",
+		"not_notebook": "This is not a notebook.",
+		"already_here": "This notebook is already here.",
+		"own": "This is your own notebook."
+	},
+	"back": {
+		"title": "The street game",
+		"rules": [
+			"1. Ask. Ask a stranger: \"Would you tell me one small thing worth living for the first time?\"",
+			"2. Live. Do what they said, that day. Do not hurry.",
+			"3. Write. Write one line; do not use the name of the thing or the ready-made adjectives.",
+			"4. Read. Read your line to the next stranger. If they can tell what it describes, they name the next thing; if they cannot, laugh together, they name it anyway."
+		],
+		"small_print": "the same thing is never done twice, there are no points and no winner, the day ends with sleep.",
+		"licence": "Godot Engine (MIT licence) · Lora typeface (SIL Open Font License 1.1)"
+	}
+}

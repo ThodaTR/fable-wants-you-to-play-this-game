@@ -10,12 +10,13 @@ signal changed
 ## "yoruldum" was said to this tanıdık (spec 6a): the caller runs the end of the day.
 signal tired(to: Stranger)
 
-const QUESTION: String = "İlk kez yaşamaya değer küçük bir şey söyler misin?"
-const WHICH: String = "Hangisi? Yürü, göster."
-const RIGHT: String = "Evet, bu."
-const WRONG: String = "Değil. Ben de ilk duyduğumda bilememiştim."
-const NEVER_MIND: String = "Olsun."
-const NOTHING_LEFT: String = "Başka bildiğim yok."
+## What is said: pack keys (LangPack.text).
+const QUESTION: String = "question"
+const WHICH: String = "which"
+const RIGHT: String = "right"
+const WRONG: String = "wrong"
+const NEVER_MIND: String = "never_mind"
+const NOTHING_LEFT: String = "nothing_else"
 
 ## "ben" touches a stranger when its letters come this close.
 const TOUCH_DISTANCE: float = 40.0
@@ -174,7 +175,7 @@ func _show_tired(s: Stranger) -> void:
 	_tired_to = s
 	_tired_stand = 0.0
 	_tired_word = WordNode.new()
-	_tired_word.text = Ending.TIRED
+	_tired_word.text = LangPack.text("tired")
 	_tired_word.font_size = TIRED_SIZE
 	var size: Vector2 = _tired_word.local_bounds().size
 	var r: Rect2 = s.global_bounds()
@@ -221,7 +222,7 @@ func _start(s: Stranger) -> void:
 	s.set_known(true)
 	page.walker.stop()
 	changed.emit()
-	_question = _say(QUESTION, page.walker.word_rect(), QUESTION_STAYS, BEN)
+	_question = _say(LangPack.text(QUESTION), page.walker.word_rect(), QUESTION_STAYS, BEN)
 	_later(ASK_SECONDS, _read_line)
 
 
@@ -232,7 +233,7 @@ func _read_line() -> void:
 	if game_round.has_no_line():
 		# Nothing to read, nothing to guess: it walks straight to the calligram (spec 6a).
 		game_round.skip_guess()
-		_say(Ending.NO_LINE, _stranger_rect(), SAY_SECONDS + 2.0)
+		_say(LangPack.text("no_line"), _stranger_rect(), SAY_SECONDS + 2.0)
 		var target: Calligram = page.town.calligram_for(game_round.entry.thing.id)
 		_walk_to = _spot_by(target) if target != null else Vector2.INF
 		_offer_ready = true
@@ -247,7 +248,7 @@ func _read_line() -> void:
 func _which() -> void:
 	if game_round.phase != Round.Phase.LISTEN:
 		return
-	_say(WHICH, _stranger_rect(), SAY_SECONDS)
+	_say(LangPack.text(WHICH), _stranger_rect(), SAY_SECONDS)
 	_later(WHICH_SECONDS, _begin_guess)
 
 
@@ -314,12 +315,12 @@ func _guess(c: Calligram) -> void:
 		_pinned.fade_out()
 	_pinned = null
 	if right:
-		_say(RIGHT, _stranger_rect(), SAY_SECONDS)
+		_say(LangPack.text(RIGHT), _stranger_rect(), SAY_SECONDS)
 		page.walker.hop()
 		_offer_ready = false
 		_later(RIGHT_PAUSE, func() -> void: _offer_ready = true)
 	else:
-		_say(WRONG, _stranger_rect(), SAY_SECONDS + 1.5)
+		_say(LangPack.text(WRONG), _stranger_rect(), SAY_SECONDS + 1.5)
 		var target: Calligram = page.town.calligram_for(game_round.entry.thing.id)
 		_walk_to = _spot_by(target) if target != null else Vector2.INF
 		_offer_ready = true
@@ -342,7 +343,7 @@ func _check_offer(p: Vector2) -> void:
 	_hush(STRANGER) # the task sentence is the stranger's: its last sentence goes
 	_offer = TaskOffer.new()
 	_offer.walker = page.walker
-	_offer.setup(game_round.entry.thing.task, page.walker.word_rect(), anchor, view, _points(), _avoid())
+	_offer.setup(LangPack.local(game_round.entry.thing).task, page.walker.word_rect(), anchor, view, _points(), _avoid())
 	_offer.chosen.connect(_on_chosen)
 	add_child(_offer)
 
@@ -354,7 +355,7 @@ func _on_chosen(word: String) -> void:
 	_offer.fade_out()
 	_offer = null
 	_offer_ready = false
-	_say(NEVER_MIND, _stranger_rect(), SAY_SECONDS)
+	_say(LangPack.text(NEVER_MIND), _stranger_rect(), SAY_SECONDS)
 	var mine: Vector2 = stranger.global_position
 	var others: Array[Stranger] = page.town.strangers.duplicate()
 	others.sort_custom(func(a: Stranger, b: Stranger) -> bool:
@@ -370,7 +371,7 @@ func _on_chosen(word: String) -> void:
 		_later(1.6, _read_line)
 	else:
 		var rect: Rect2 = _stranger_rect()
-		_later(1.4, func() -> void: _say(NOTHING_LEFT, rect, SAY_SECONDS))
+		_later(1.4, func() -> void: _say(LangPack.text(NOTHING_LEFT), rect, SAY_SECONDS))
 		stranger = null
 
 
@@ -593,6 +594,9 @@ func debug_targets() -> Dictionary:
 		if s in page.walked_in and s.entry != null and s.entry.line != "" and not game_round.is_quiet(s.home) \
 				and not out.has("imported"):
 			out["imported"] = s.global_position
+		if s.entry != null and s.entry.line != "" and s.entry.thing.lang not in ["", LangPack.current_code()] \
+				and not game_round.is_quiet(s.home) and not out.has("foreign"):
+			out["foreign"] = s.global_position # a line from a notebook in another language
 	if is_instance_valid(_tired_word):
 		out["yoruldum"] = _tired_word.global_position
 		if is_instance_valid(_tired_to): # a step back from the tanıdık, away from the word

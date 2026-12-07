@@ -202,31 +202,31 @@ func _build_landscape(parent: Node2D) -> void:
 	parent.add_child(sea)
 	landscape.append(sea)
 	# Sky: wide-spaced, across the top, clear of the light's rays.
-	_landscape_word(parent, "gökyüzü", 40, Vector2(860.0, 92.0), _line(1560.0), true, 26.0)
+	_landscape_word(parent, LangPack.text("sky"), 40, Vector2(860.0, 92.0), _line(1560.0), true, 26.0)
 	# Hill on the left, climbing word by word.
 	var hill: Calligram = Calligram.new()
-	_add(hill, "yokuş", 36, Shapes.slope(Vector2(70.0, 1250.0), Vector2(560.0, 880.0), 34.0), true)
+	_add(hill, LangPack.text("slope"), 36, Shapes.slope(Vector2(70.0, 1250.0), Vector2(560.0, 880.0), 34.0), true)
 	parent.add_child(hill)
 	landscape.append(hill)
 	# Gulls over the sea.
 	var gulls: Calligram = Calligram.new()
 	for p: Vector2 in [Vector2(300.0, 1335.0), Vector2(470.0, 1290.0), Vector2(2470.0, 1350.0)]:
-		var g: WordNode = _add(gulls, "martı", 30, Shapes.gull(150.0), false)
+		var g: WordNode = _add(gulls, LangPack.text("gull"), 30, Shapes.gull(150.0), false)
 		g.position = p
 	parent.add_child(gulls)
 	landscape.append(gulls)
 	# Two houses by the shore.
 	var houses: Calligram = Calligram.new()
 	for p: Vector2 in [Vector2(1030.0, 1195.0), Vector2(1215.0, 1205.0)]:
-		var h: WordNode = _add(houses, "ev", 30, Shapes.house(140.0, 190.0), true)
+		var h: WordNode = _add(houses, LangPack.text("house"), 30, Shapes.house(140.0, 190.0), true)
 		h.position = p
 	parent.add_child(houses)
 	landscape.append(houses)
 	# A tree: a crown of words on a trunk read upwards.
 	var tree: Calligram = Calligram.new()
-	var crown: WordNode = _add(tree, "ağaç", 28, Shapes.curve("halka", 150.0), true)
+	var crown: WordNode = _add(tree, LangPack.text("tree"), 28, Shapes.curve("halka", 150.0), true)
 	crown.position = Vector2(190.0, 400.0)
-	var trunk: WordNode = _add(tree, "ağaç", 28, _line(120.0), false)
+	var trunk: WordNode = _add(tree, LangPack.text("tree"), 28, _line(120.0), false)
 	trunk.position = Vector2(190.0, 525.0)
 	trunk.rotation = -PI * 0.5
 	parent.add_child(tree)

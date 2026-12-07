@@ -50,7 +50,7 @@ var _dot_next: int = 0
 
 func _ready() -> void:
 	_word = WordNode.new()
-	_word.text = "ben"
+	_word.text = LangPack.text("player")
 	_word.font_size = 52
 	_word.fill = 1.0
 	add_child(_word)

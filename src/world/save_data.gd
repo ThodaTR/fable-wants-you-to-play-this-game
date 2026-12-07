@@ -17,12 +17,22 @@ var town: Dictionary = {}
 ## Ending.to_dict() as last saved (the end of the day: asleep, own notebooks, added thing).
 var ending: Dictionary = {}
 var seed_id: String = ""
+## The language of this save (spec 9a), "" while a new save has not chosen one yet. A save
+## from before languages existed is Turkish.
+var lang: String = ""
 
 
 static func open(data_dir: String) -> SaveData:
 	var sd: SaveData = SaveData.new()
 	sd.dir = data_dir
-	if data_dir != "":
+	if data_dir == "":
+		sd.lang = LangPack.current_code()
+	else:
+		sd.lang = _saved_lang(data_dir)
+		if sd.lang != "" and not LangPack.use(sd.lang):
+			push_warning("the save's language '%s' has no pack; using %s" % [sd.lang, LangPack.DEFAULT])
+			sd.lang = LangPack.DEFAULT
+			LangPack.use(sd.lang)
 		sd.state = PlayerState.load(data_dir)
 		var t: Variant = Notebook.read_json(data_dir.path_join(TOWN_FILE))
 		if typeof(t) != TYPE_DICTIONARY:
@@ -41,11 +51,43 @@ static func open(data_dir: String) -> SaveData:
 	return sd
 
 
-## The seed notebook always sits in the library (in memory; it ships with the game).
+## The language kept in the town file; Turkish for a save from before languages; "" when there
+## is no save at all yet (the first launch asks).
+static func _saved_lang(data_dir: String) -> String:
+	var t: Variant = Notebook.read_json(data_dir.path_join(TOWN_FILE))
+	if typeof(t) == TYPE_DICTIONARY:
+		var lv: Variant = (t as Dictionary).get("lang")
+		if typeof(lv) == TYPE_STRING and LangPack.is_valid_code(lv):
+			return lv
+		return LangPack.DEFAULT
+	if FileAccess.file_exists(data_dir.path_join(OLD_UI_FILE)) or FileAccess.file_exists(data_dir.path_join("state.json")):
+		return LangPack.DEFAULT
+	return ""
+
+
+## The first launch's choice: the pack is used from now on, the seed is that language's seed,
+## and the choice is written down.
+func choose_lang(code: String) -> bool:
+	if not LangPack.use(code):
+		return false
+	lang = code
+	if state.current.entries.is_empty():
+		state.current.lang = code
+	for nb in state.library.duplicate():
+		if nb.id == seed_id:
+			state.library.erase(nb)
+	_ensure_seed()
+	_write_town()
+	return true
+
+
+## The seed notebook of the save's language always sits in the library (in memory; it ships
+## with the game). Turkish: SEED_FILE.
 func _ensure_seed() -> void:
-	var seed_book: Notebook = Notebook.load(SEED_FILE)
+	var path: String = LangPack.current().seed_path
+	var seed_book: Notebook = Notebook.load(path)
 	if seed_book == null:
-		push_error("seed notebook could not be loaded: %s" % SEED_FILE)
+		push_error("seed notebook could not be loaded: %s" % path)
 		return
 	seed_id = seed_book.id
 	if state.current.id == seed_book.id:
@@ -91,7 +133,7 @@ func _write_town() -> Error:
 	if dir == "":
 		return OK
 	var err: Error = Notebook.write_json_atomic(dir.path_join(TOWN_FILE),
-			{"version": 1, "hint_seen": hint_seen, "round": town, "ending": ending})
+			{"version": 1, "lang": lang, "hint_seen": hint_seen, "round": town, "ending": ending})
 	if err != OK:
 		push_warning("could not save the town: %s" % error_string(err))
 	return err

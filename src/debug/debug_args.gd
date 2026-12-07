@@ -14,6 +14,8 @@ extends RefCounted
 ##   --lock=<s>        task screen lock in seconds (release builds always lock 60 s)
 ##   --check-contrast  print the lowest paper/ink contrast over a day, then quit
 ##   --export=<dir>    where the sealed notebook is exported (never the real Documents folder)
+##   --lang=<code>     language of a new save (skips the language choice); in-memory runs
+##                     without it are Turkish
 
 var active: bool = false
 var data_dir: String = ""
@@ -31,6 +33,7 @@ var glyphs: bool = false
 var lock: float = -1.0
 var check_contrast: bool = false
 var export_dir: String = ""
+var lang: String = ""
 
 
 static func from_cmdline() -> DebugArgs:
@@ -58,6 +61,7 @@ static func from_cmdline() -> DebugArgs:
 			"--lock": d.lock = maxf(value.to_float(), 0.0)
 			"--check-contrast": d.check_contrast = true
 			"--export": d.export_dir = value
+			"--lang": d.lang = value
 			_:
 				push_warning("unknown debug switch: %s" % arg)
 				continue

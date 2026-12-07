@@ -1,0 +1,62 @@
+# heat
+=hot hotte
+warm
+=cold colde coldn coldl
+=cool coole cooln cooli
+lukewarm
+tepid
+chill
+
+# taste
+salt
+sweet
+sour
+bitter
+tasty
+tastel
+delicious
+
+# texture
+soft
+=hard harde hardn
+=wet wette wetn
+=dry drier driest dryn
+rough
+smooth
+slipper
+sharp
+moist
+
+# weight
+heav
+=light =lighter =lightest lightwe
+
+# light and sound
+bright
+dark
+quiet
+silen
+loud
+nois
+
+# verdict
+beaut
+nice
+pleasant
+=good
+=bad
+fresh
+comfort
+cozy
+calm
+peace
+relax
+wonderful
+great
+amazing
+lovely
+
+# where one hides when words fail
+strange
+weird
+=odd

@@ -303,7 +303,9 @@ func written(line: String) -> Entry:
 	var from: String = _notebook_of(entry)
 	if from != "":
 		heard[thing.id] = from
-	state.current.add_entry(thing, line.strip_edges(), true)
+	# A thing heard in another language goes into the player's notebook as the player's pack
+	# knows it (same id), spec 9a.
+	state.current.add_entry(LangPack.local(thing), line.strip_edges(), true)
 	state.mark_lived(thing.id)
 	var e: Entry = state.current.entries[state.current.entries.size() - 1]
 	_end()

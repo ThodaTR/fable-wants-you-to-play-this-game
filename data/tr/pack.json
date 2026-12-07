@@ -1,0 +1,77 @@
+{
+	"code": "tr",
+	"name": "Türkçe",
+	"filter": {
+		"lower": "turkish",
+		"soften": true,
+		"fold": true
+	},
+	"seed": "res://data/tohum.defter",
+	"adjectives": "res://data/hazir-sifatlar.txt",
+	"function_word_max": 2,
+	"function_words": [
+		"bir",
+		"ve",
+		"ile",
+		"bu",
+		"şu",
+		"için",
+		"gibi",
+		"çok",
+		"sonra",
+		"önce",
+		"kadar",
+		"her",
+		"ama",
+		"hem",
+		"daha"
+	],
+	"words": {
+		"player": "ben",
+		"stranger": "bir yabancı",
+		"acquaintance": "bir tanıdık",
+		"sea": "deniz",
+		"sky": "gökyüzü",
+		"slope": "yokuş",
+		"gull": "martı",
+		"tree": "ağaç",
+		"house": "ev",
+		"going": "gidiyorum",
+		"cannot": "bunu yapamam",
+		"tired": "yoruldum",
+		"pen": "kalem",
+		"sleep": "uyumak"
+	},
+	"sentences": {
+		"hint": "Tıkla ya da ok tuşlarına bas; birine yürü.",
+		"question": "İlk kez yaşamaya değer küçük bir şey söyler misin?",
+		"which": "Hangisi? Yürü, göster.",
+		"right": "Evet, bu.",
+		"wrong": "Değil. Ben de ilk duyduğumda bilememiştim.",
+		"never_mind": "Olsun.",
+		"nothing_else": "Başka bildiğim yok.",
+		"no_line": "Bunun için henüz kimse yazmadı. İlkini sen yazacaksın.",
+		"where": "Nerende oldu?",
+		"returned": "Peki sen? İlk kez yaşamaya değer küçük bir şey söyler misin?",
+		"name_question": "Tek kelimeyle adı ne?",
+		"sleep_say": "Son bir şey kaldı: uyu.",
+		"whose": "Bu defter kimin?",
+		"unnamed": "adsız",
+		"here_1": "Defterin burada:",
+		"here_2": "Birine ver.",
+		"not_notebook": "Bu bir defter değil.",
+		"already_here": "Bu defter zaten burada.",
+		"own": "Bu senin defterin."
+	},
+	"back": {
+		"title": "Sokak oyunu",
+		"rules": [
+			"1. Sor. Bir yabancıya şunu sor: \"İlk kez yaşamaya değer küçük bir şey söyler misin?\"",
+			"2. Yaşa. Söylediğini o gün yap. Acele etme.",
+			"3. Yaz. Tek satır yaz; şeyin adını ve hazır sıfatları kullanma.",
+			"4. Okut. Satırını bir sonraki yabancıya oku. Neyi anlattığını bilirse yeni şeyi o söyler; bilemezse birlikte gülün, yine o söyler."
+		],
+		"small_print": "aynı şey iki kez yapılmaz, puan ve kazanan yoktur, gün uykuyla biter.",
+		"licence": "Godot Engine (MIT lisansı) · Lora yazı tipi (SIL Open Font License 1.1)"
+	}
+}

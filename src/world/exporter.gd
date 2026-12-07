@@ -20,18 +20,8 @@ const PRINT_RING_PX: float = 1.0
 const PRINT_RING_GAMMA: float = 0.7
 ## The licence line: at least 20 px high on the 1240 x 1754 page.
 const LICENSE_SIZE: int = 24
-const SLEEP_LABEL: String = "uyumak"
-
-const RULES_TITLE: String = "Sokak oyunu"
-const RULES: Array[String] = [
-	"1. Sor. Bir yabancıya şunu sor: \"İlk kez yaşamaya değer küçük bir şey söyler misin?\"",
-	"2. Yaşa. Söylediğini o gün yap. Acele etme.",
-	"3. Yaz. Tek satır yaz; şeyin adını ve hazır sıfatları kullanma.",
-	"4. Okut. Satırını bir sonraki yabancıya oku. Neyi anlattığını bilirse yeni şeyi o söyler; bilemezse birlikte gülün, yine o söyler.",
-]
-const SMALL_PRINT: String = "aynı şey iki kez yapılmaz, puan ve kazanan yoktur, gün uykuyla biter."
-const LICENSES: String = "Godot Engine (MIT lisansı) · Lora yazı tipi (SIL Open Font License 1.1)"
-
+## Words of both pages come from the language pack: the "sleep" word and its back() texts
+## (title, rules, small_print, licence).
 
 ## Writes the three files into `dir` under `names` ([front, back, defter]). Returns the paths
 ## written, or an empty array if anything failed.
@@ -77,7 +67,7 @@ func _front(nb: Notebook, game_round: Round, added: String) -> Node2D:
 	var page: _Page = _Page.new()
 	var width: float = PAGE_SIZE.x - MARGIN * 2.0
 	var y: float = MARGIN
-	y = page.centred(nb.author if nb.author != "" else Ending.UNNAMED, OWNER_SIZE, false, 1.0, y, width)
+	y = page.centred(nb.author if nb.author != "" else LangPack.text("unnamed"), OWNER_SIZE, false, 1.0, y, width)
 	y = page.centred(Ending.day_of(nb, nb.sealed_at.substr(0, 10)), DATE_SIZE, true, 1.0, y + 6.0, width)
 	y += BLOCK_GAP * 1.5
 	var added_entry: Entry = null
@@ -102,7 +92,7 @@ func _front(nb: Notebook, game_round: Round, added: String) -> Node2D:
 		y += LINE_SIZE * 1.6
 		page.rule(y, width)
 		y += BLOCK_GAP
-	y = page.left(SLEEP_LABEL, NAME_SIZE, true, 1.0, y, width)
+	y = page.left(LangPack.text("sleep"), NAME_SIZE, true, 1.0, y, width)
 	y += LINE_SIZE * 1.6
 	page.rule(y, width)
 	y += MARGIN
@@ -116,14 +106,15 @@ func _back() -> Node2D:
 	var page: _Page = _Page.new()
 	var width: float = PAGE_SIZE.x - MARGIN * 2.0
 	var y: float = MARGIN * 1.6
-	y = page.centred(RULES_TITLE, OWNER_SIZE - 8, false, 1.0, y, width)
+	var pack: LangPack = LangPack.current()
+	y = page.centred(str(pack.back("title")), OWNER_SIZE - 8, false, 1.0, y, width)
 	y += BLOCK_GAP * 1.5
-	for r in RULES:
-		y = page.left(r, LINE_SIZE + 2, false, 1.0, y, width)
+	for r: Variant in pack.back("rules"):
+		y = page.left(str(r), LINE_SIZE + 2, false, 1.0, y, width)
 		y += BLOCK_GAP * 0.8
 	y += BLOCK_GAP
-	y = page.left(SMALL_PRINT, AUTHOR_SIZE + 2, true, 1.0, y, width)
-	page.centred(LICENSES, LICENSE_SIZE, false, 1.0, PAGE_SIZE.y - MARGIN, width)
+	y = page.left(str(pack.back("small_print")), AUTHOR_SIZE + 2, true, 1.0, y, width)
+	page.centred(str(pack.back("licence")), LICENSE_SIZE, false, 1.0, PAGE_SIZE.y - MARGIN, width)
 	return page
 
 

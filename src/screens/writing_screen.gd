@@ -16,6 +16,10 @@ const RULE_BELOW_LINE: float = 150.0
 const CARET_BLINK: float = 0.53
 const CARET_WIDTH: float = 1.5
 const RULE_ALPHA: float = 0.55
+## "Nerende oldu?" (spec 4a): small, italic, just above the empty rule; fades at the first key.
+const WHERE_SIZE: int = 20
+const WHERE_ABOVE: float = 62.0
+const WHERE_FADE: float = 0.5
 ## Time for the last falling word before the page comes back.
 const LEAVE_DELAY: float = 1.0
 
@@ -29,6 +33,7 @@ var max_chars: int = WritingLine.MAX_CHARS
 var _edit: LineEdit = null
 var _paper: Node2D = null
 var _text: WordNode = null
+var _where: WordNode = null
 var _left: float = 0.0
 var _rule_y: float = 0.0
 var _width: float = RULE_WIDTH
@@ -63,7 +68,7 @@ func _ready() -> void:
 	if prompt != "":
 		heard = Speech.said(prompt, _width)
 	elif entry.line == "": # the added thing nobody has written for yet: what was heard instead
-		heard = Speech.said(Ending.NO_LINE, _width)
+		heard = Speech.said(LangPack.text("no_line"), _width)
 	else:
 		heard = Speech.line(entry, _width)
 	heard.position = Vector2((view.x - heard.size.x) * 0.5, LINE_TOP)
@@ -72,6 +77,14 @@ func _ready() -> void:
 	_paper = Node2D.new()
 	_paper.draw.connect(_draw_paper)
 	add_child(_paper)
+	if prompt == "": # a line about a thing; never for the questions of the end of the day
+		_where = WordNode.new()
+		_where.text = LangPack.text("where")
+		_where.font_size = WHERE_SIZE
+		_where.italic = true
+		_where.fill = 1.0
+		_where.position = Vector2(_left + _where.word_width() * 0.5, _rule_y - WHERE_ABOVE)
+		add_child(_where)
 	_text = WordNode.new()
 	_text.font_size = TEXT_SIZE
 	_text.fill = 1.0
@@ -106,6 +119,7 @@ func _process(delta: float) -> void:
 
 
 func _on_text_changed(new_text: String) -> void:
+	_fade_where()
 	var caret: int = _edit.caret_column
 	var drops: Array[Dictionary] = line.input(new_text)
 	_drop(drops, new_text)
@@ -140,6 +154,16 @@ func _on_submitted(_submitted: String) -> void:
 	t.tween_callback(func() -> void: written.emit(text))
 
 
+func _fade_where() -> void:
+	if _where == null:
+		return
+	var w: WordNode = _where
+	_where = null
+	var t: Tween = w.create_tween()
+	t.tween_property(w, "modulate:a", 0.0, WHERE_FADE)
+	t.tween_callback(w.queue_free)
+
+
 ## Banned words fall from where they stood on the line.
 func _drop(drops: Array[Dictionary], typed: String) -> void:
 	for d in drops:
@@ -172,4 +196,5 @@ func _draw_paper() -> void:
 
 ## Debug harness.
 func debug_state() -> Dictionary:
-	return {"typed": line.text, "dropped": Array(line.dropped), "focus": _edit.has_focus()}
+	return {"typed": line.text, "dropped": Array(line.dropped), "focus": _edit.has_focus(),
+			"where": _where != null}

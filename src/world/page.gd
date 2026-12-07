@@ -203,10 +203,7 @@ func start_debug(main: Main) -> void:
 	if _debug.check_layout:
 		DebugTools.report_overlaps(town.all_groups())
 	if _debug.play_script != "":
-		var sp: SelfPlay = SelfPlay.new()
-		sp.main = main
-		sp.script_path = _debug.play_script
-		add_child(sp)
+		SelfPlay.start(main, _debug.play_script) # once: it may have begun at the language choice
 	elif _debug.shot_path != "":
 		DebugTools.shot_and_quit(self, _debug.shot_path, SHOT_DELAY)
 

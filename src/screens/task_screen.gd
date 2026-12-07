@@ -70,7 +70,7 @@ func _process(delta: float) -> void:
 func _show_pen() -> void:
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	_pen = WordNode.new()
-	_pen.text = "kalem"
+	_pen.text = LangPack.text("pen")
 	_pen.font_size = PEN_SIZE
 	_pen.fill = 1.0
 	_pen.modulate.a = 0.0

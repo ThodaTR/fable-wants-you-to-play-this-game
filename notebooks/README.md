@@ -5,7 +5,8 @@ A place to leave a notebook for strangers. Nobody has to. A notebook you keep is
 ## Before you add anything
 
 - **It is public and permanent.** Anyone can read it, and git keeps history: a line removed later can still be found. Do not add a line you would not say to a stranger.
-- **Your notebook carries the name you typed** when the game asked "Bu defter kimin?" ("Whose notebook is this?"). If you do not want that name here, do not add the file. Do not edit the name inside the file by hand; play another day and answer differently.
+- **Any language.** A notebook says which language it was written in. It can be read in a game played in another language; its lines are shown as written and never translated.
+- **Your notebook carries the name you typed** when the game asked "Whose notebook is this?" ("Bu defter kimin?"). If you do not want that name here, do not add the file. Do not edit the name inside the file by hand; play another day and answer differently.
 - **You give it away.** By adding a notebook you release its lines under CC0: anyone may read, copy, print or build on them, including a future website version of this game.
 - **Only your own.** Add notebooks you wrote yourself. Do not add someone else's without their word.
 - **Leave the lines as they are.** No translating, correcting or tidying, yours or anyone's. A line is what was written that day.

@@ -11,36 +11,20 @@ enum Stage { DAY, ASLEEP }
 
 ## Things that must be lived today before "yoruldum" can be said.
 const MIN_LIVED: int = 3
+## What is said comes from the language pack (LangPack.text): "tired", "returned",
+## "name_question", "never_mind", "sleep_say", "no_line", "whose", "unnamed", "here_1",
+## "here_2" and the verdicts below. UNNAMED is the Turkish pack's "unnamed".
 const UNNAMED: String = "adsız"
-const TIRED: String = "yoruldum"
-const RETURNED_QUESTION: String = "Peki sen? İlk kez yaşamaya değer küçük bir şey söyler misin?"
-const NAME_QUESTION: String = "Tek kelimeyle adı ne?"
-const NEVER_MIND: String = "Olsun."
-const SLEEP: String = "Son bir şey kaldı: uyu."
-const NO_LINE: String = "Bunun için henüz kimse yazmadı. İlkini sen yazacaksın."
-const WHOSE: String = "Bu defter kimin?"
-## "Defterin burada: <yol>. Birine ver." on three lines, the path alone on the middle one, so
-## the full stop cannot be read as part of the path.
-const HERE_LINES: PackedStringArray = ["Defterin burada:", "%s", "Birine ver."]
 
-## Import verdicts and what is said for each.
+## Import verdicts; what is said for each is the pack sentence of the same key.
 const ACCEPTED: String = "accepted"
 const NOT_NOTEBOOK: String = "not_notebook"
 const ALREADY_HERE: String = "already_here"
 const OWN: String = "own"
-const VERDICT_TEXT: Dictionary = {
-	NOT_NOTEBOOK: "Bu bir defter değil.",
-	ALREADY_HERE: "Bu defter zaten burada.",
-	OWN: "Bu senin defterin.",
-}
 const EXPORT_PREFIX: String = "ilk-kez"
 const MAX_STEM_NAME: int = 32
 ## Words this short are banned as whole words only (a stem would catch too much: "bir").
 const SHORT_WORD: int = 3
-## Words of the sentence that are never banned: up to this many letters, and this list.
-const FUNCTION_WORD_MAX: int = 2
-const FUNCTION_WORDS: PackedStringArray = ["bir", "ve", "ile", "bu", "şu", "için", "gibi", "çok",
-		"sonra", "önce", "kadar", "her", "ama", "hem", "daha"]
 
 var state: PlayerState = null
 var stage: Stage = Stage.DAY
@@ -88,6 +72,12 @@ func build_thing(sentence: String, typed_name: String) -> Thing:
 	return Thing.create(thing_name, task, banned_for(task, thing_name), shape_for(thing_name))
 
 
+## "Defterin burada: <yol>. Birine ver." on three lines, the path alone on the middle one, so
+## the full stop cannot be read as part of the path.
+static func here_lines(path: String) -> PackedStringArray:
+	return PackedStringArray([LangPack.text("here_1"), path, LangPack.text("here_2")])
+
+
 ## A sentence with no letter in it (only punctuation, digits, spaces) counts as no answer.
 static func has_letter(text: String) -> bool:
 	for i in text.length():
@@ -102,18 +92,20 @@ static func name_from(typed: String) -> String:
 	var ws: Array[Dictionary] = Turkish.words(Thing.clean(typed))
 	if ws.is_empty():
 		return ""
-	return Turkish.lower(ws[0]["text"]).substr(0, Thing.MAX_NAME)
+	return LangPack.current().lower(ws[0]["text"]).substr(0, Thing.MAX_NAME)
 
 
 ## Banned forms of an added thing (spec 8): its name and the words of its sentence, except
-## function words (so a normal line can still be written). The ready adjectives are added by
+## the pack's function words and words of up to function_word_max letters (so a normal line
+## can still be written). The ready adjectives are added by
 ## WritingLine.forms_for() when someone writes about it.
 static func banned_for(task: String, thing_name: String) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
+	var pack: LangPack = LangPack.current()
 	var words: Array[String] = [thing_name]
-	for w in Turkish.words(task):
-		var word: String = Turkish.lower(w["text"])
-		if word.length() > FUNCTION_WORD_MAX and not FUNCTION_WORDS.has(word):
+	for w in pack.words(task):
+		var word: String = pack.lower(w["text"])
+		if word.length() > pack.function_word_max and not pack.function_words.has(word):
 			words.append(word)
 	for w in words:
 		var form: String = ("=" + w) if w.length() <= SHORT_WORD else w
@@ -157,13 +149,14 @@ func should_seal() -> bool:
 	return not state.current.entries.is_empty()
 
 
-## The owner's name as kept: cleaned, at most Notebook.MAX_AUTHOR, "adsız" when empty.
+## The owner's name as kept: cleaned, at most Notebook.MAX_AUTHOR, the pack's "unnamed"
+## ("adsız") when empty.
 static func owner_name(typed: String) -> String:
 	var n: String = Thing.clean(typed)
 	while n.contains("  "):
 		n = n.replace("  ", " ")
 	n = n.substr(0, Notebook.MAX_AUTHOR).strip_edges()
-	return n if n != "" else UNNAMED
+	return n if n != "" else LangPack.text("unnamed")
 
 
 ## Seals today's notebook under the owner's name (every entry carries it). Returns the name.
@@ -262,7 +255,7 @@ func import_notebook(nb: Notebook) -> String:
 
 
 static func verdict_text(verdict: String) -> String:
-	return VERDICT_TEXT.get(verdict, "")
+	return LangPack.text(verdict) if verdict in [NOT_NOTEBOOK, ALREADY_HERE, OWN] else ""
 
 
 # --- Saving ---

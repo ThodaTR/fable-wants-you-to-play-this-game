@@ -4,10 +4,12 @@ extends Node2D
 ## free paper on either side, "gidiyorum" and "bunu yapamam". Standing still on a word for
 ## STAND_SECONDS says it (`chosen` fires once). Children are placed in page space.
 
+## `word` is the pack key of the word said: GO or DECLINE.
 signal chosen(word: String)
 
-const GO: String = "gidiyorum"
-const DECLINE: String = "bunu yapamam"
+## Pack keys of the two words ("gidiyorum", "bunu yapamam" in Turkish).
+const GO: String = "going"
+const DECLINE: String = "cannot"
 const WORD_SIZE: int = 34
 const STAND_SECONDS: float = 1.0
 const GAP: float = 46.0
@@ -16,6 +18,7 @@ const SIDE_GAP: float = 120.0
 ## How close to a letter "ben" must be to stand on the word.
 const ON_WORD: float = 10.0
 const SENTENCE_WIDTH: float = 560.0
+const KEYS: Array[String] = [GO, DECLINE]
 
 var walker: Walker = null
 var sentence: Speech = null
@@ -33,10 +36,9 @@ func setup(task: String, ben: Rect2, anchor: Rect2, bounds: Rect2, points: Array
 	add_child(sentence)
 	var taken: Array[Rect2] = avoid.duplicate()
 	taken.append(sentence.rect().grow(Speech.PAD))
-	var texts: Array[String] = [GO, DECLINE]
 	for i in 2:
 		var w: WordNode = WordNode.new()
-		w.text = texts[i]
+		w.text = LangPack.text(KEYS[i])
 		w.font_size = WORD_SIZE
 		var size: Vector2 = w.local_bounds().size
 		var side: float = -1.0 if i == 0 else 1.0
@@ -69,7 +71,7 @@ func _process(delta: float) -> void:
 		w.fill = smoothstep(0.0, 1.0, _stand[i] / STAND_SECONDS)
 		if _stand[i] >= STAND_SECONDS:
 			_done = true
-			chosen.emit(w.text)
+			chosen.emit(KEYS[i])
 			return
 
 
@@ -86,9 +88,7 @@ func fade_out() -> void:
 	t.tween_callback(queue_free)
 
 
-## Debug harness: where to stand to say a word.
-func word_point(text: String) -> Vector2:
-	for w in words:
-		if w.text == text:
-			return w.global_position
-	return Vector2.INF
+## Debug harness: where to stand to say a word (GO or DECLINE).
+func word_point(key: String) -> Vector2:
+	var i: int = KEYS.find(key)
+	return words[i].global_position if i >= 0 and i < words.size() else Vector2.INF

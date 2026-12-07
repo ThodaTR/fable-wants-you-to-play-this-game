@@ -35,6 +35,7 @@ var writing: WritingScreen = null
 var question: WritingScreen = null
 var notebook_view: NotebookView = null
 var message: MessageScreen = null
+var language: LanguageScreen = null
 var exporter: Exporter = null
 ## What the end of the day is doing now (debug_state): "", "asked", "named", "sleeping",
 ## "notebook", "naming", "exported".
@@ -50,6 +51,34 @@ func _ready() -> void:
 		get_tree().quit()
 		return
 	save = SaveData.open(debug.save_dir(REAL_SAVE_DIR))
+	clock = ClockPalette.new()
+	clock.hour_override = debug.hour
+	add_child(clock)
+	if debug.lang != "" and (save.lang == "" or save.dir == ""):
+		if not save.choose_lang(debug.lang):
+			push_warning("no language pack '%s'" % debug.lang)
+	elif debug.lang != "" and debug.lang != save.lang:
+		push_warning("--lang=%s ignored: this save is in '%s'" % [debug.lang, save.lang])
+	if save.lang == "":
+		_choose_language()
+		return
+	_start()
+
+
+## The first launch (spec 9a): the language, then the town in it.
+func _choose_language() -> void:
+	language = LanguageScreen.new()
+	language.chosen.connect(func(code: String) -> void:
+		save.choose_lang(code)
+		language.queue_free()
+		language = null
+		_start())
+	add_child(language)
+	if debug.play_script != "":
+		SelfPlay.start(self, debug.play_script)
+
+
+func _start() -> void:
 	debug.apply_state(save)
 	ending = Ending.new(save.state)
 	ending.load_dict(save.ending)
@@ -59,9 +88,6 @@ func _ready() -> void:
 		game_round.lock_seconds = debug.lock
 	game_round.load_dict(save.town)
 	game_round.new_day(save.state.current.id)
-	clock = ClockPalette.new()
-	clock.hour_override = debug.hour
-	add_child(clock)
 	exporter = Exporter.new()
 	add_child(exporter)
 	page = PAGE_SCENE.instantiate()
@@ -127,24 +153,24 @@ func _on_written(text: String) -> void:
 func _on_tired(to: Stranger) -> void:
 	end_step = "asked"
 	page.walker.stop()
-	page.round_view.say_as(to, Ending.RETURNED_QUESTION, QUESTION_PAUSE + 1.0)
+	page.round_view.say_as(to, LangPack.text("returned"), QUESTION_PAUSE + 1.0)
 	_after(QUESTION_PAUSE, func() -> void:
-		_ask(Ending.RETURNED_QUESTION, Thing.MAX_TASK, func(sentence: String) -> void: _on_sentence(to, sentence)))
+		_ask(LangPack.text("returned"), Thing.MAX_TASK, func(sentence: String) -> void: _on_sentence(to, sentence)))
 
 
 func _on_sentence(to: Stranger, sentence: String) -> void:
 	if not Ending.has_letter(sentence): # empty, or only punctuation and digits
-		page.round_view.say_as(to, Ending.NEVER_MIND, 2.0)
+		page.round_view.say_as(to, LangPack.text("never_mind"), 2.0)
 		_after(AFTER_ADDED, func() -> void: _go_to_sleep(to))
 		return
-	_ask(Ending.NAME_QUESTION, Thing.MAX_NAME, func(typed: String) -> void: _on_name(to, sentence, typed))
+	_ask(LangPack.text("name_question"), Thing.MAX_NAME, func(typed: String) -> void: _on_name(to, sentence, typed))
 
 
 func _on_name(to: Stranger, sentence: String, typed: String) -> void:
 	end_step = "named"
 	var thing: Thing = ending.build_thing(sentence, typed)
 	if thing == null:
-		page.round_view.say_as(to, Ending.NEVER_MIND, 2.0)
+		page.round_view.say_as(to, LangPack.text("never_mind"), 2.0)
 	else:
 		ending.add_thing(thing)
 		page.show_added(thing)
@@ -155,7 +181,7 @@ func _on_name(to: Stranger, sentence: String, typed: String) -> void:
 ## The last task: sleep. "ben" lies down, the day is saved as over, then the notebook.
 func _go_to_sleep(to: Stranger) -> void:
 	end_step = "sleeping"
-	page.round_view.say_as(to, Ending.SLEEP, SLEEP_SAY)
+	page.round_view.say_as(to, LangPack.text("sleep_say"), SLEEP_SAY)
 	page.walker.lie_down(LIE_SECONDS)
 	ending.sleep()
 	_save()
@@ -191,7 +217,7 @@ func _close() -> void:
 
 func _open_naming() -> void:
 	end_step = "naming"
-	_ask(Ending.WHOSE, Notebook.MAX_AUTHOR, _on_owner)
+	_ask(LangPack.text("whose"), Notebook.MAX_AUTHOR, _on_owner)
 
 
 func _on_owner(typed: String) -> void:
@@ -213,9 +239,7 @@ func _on_owner(typed: String) -> void:
 	var shown: String = ProjectSettings.globalize_path(where) if where != "" else "-"
 	if OS.get_name() == "Windows":
 		shown = shown.replace("/", "\\")
-	var rows: PackedStringArray = Ending.HERE_LINES.duplicate()
-	rows[1] = rows[1] % shown
-	message.setup(rows)
+	message.setup(Ending.here_lines(shown))
 	message.dismissed.connect(_on_message_dismissed)
 	add_child(message)
 
@@ -286,7 +310,11 @@ func _save() -> Error:
 # --- Debug harness ---
 
 func debug_state() -> Dictionary:
+	if page == null:
+		return {"screen": "language" if language != null else "", "langs": language.debug_points() if language != null else {},
+				"lang": save.lang if save != null else ""}
 	var d: Dictionary = page.debug_state()
+	d["lang"] = save.lang
 	d["phase"] = Round.Phase.keys()[game_round.phase]
 	var screen: String = "page"
 	if task_screen != null:

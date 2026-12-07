@@ -13,6 +13,9 @@ var name: String = ""
 var task: String = ""
 var banned: PackedStringArray = PackedStringArray()
 var shape: String = ""
+## Language the thing was written in ("" = the player's own). Stored by Notebook only when it
+## differs from the notebook's language; a missing field means the notebook's.
+var lang: String = ""
 
 
 static func make_id(thing_name: String) -> String:
@@ -20,14 +23,19 @@ static func make_id(thing_name: String) -> String:
 	return " ".join(parts)
 
 
+## Characters that take no room and carry no letter: soft hyphen, zero-width space/joiners,
+## direction marks and overrides, word joiner, byte-order mark. The one list for Thing.clean,
+## WordFilter (ignored while matching) and WritingLine (not content).
+static func is_invisible(code: int) -> bool:
+	return code == 0x00AD or (code >= 0x200B and code <= 0x200F) or (code >= 0x202A and code <= 0x202E) \
+			or code == 0x2060 or (code >= 0x2066 and code <= 0x2069) or code == 0xFEFF
+
+
 static func clean(s: String) -> String:
 	var out: String = ""
 	for i in s.length():
 		var code: int = s.unicode_at(i)
-		if code < 32 or (code >= 0x7F and code <= 0x9F):
-			continue
-		if (code >= 0x200B and code <= 0x200F) or (code >= 0x202A and code <= 0x202E) \
-				or (code >= 0x2066 and code <= 0x2069) or code == 0xFEFF:
+		if code < 32 or (code >= 0x7F and code <= 0x9F) or is_invisible(code):
 			continue
 		out += s[i]
 	return out.strip_edges()
@@ -55,6 +63,7 @@ static func from_dict(d: Variant) -> Thing:
 	var tk: Variant = dict.get("task", "")
 	var sh: Variant = dict.get("shape", "")
 	var bn: Variant = dict.get("banned", [])
+	var iv: Variant = dict.get("id", "")
 	if typeof(n) != TYPE_STRING or typeof(tk) != TYPE_STRING or typeof(sh) != TYPE_STRING:
 		return null
 	if typeof(bn) != TYPE_ARRAY:
@@ -76,4 +85,11 @@ static func from_dict(d: Variant) -> Thing:
 			return null
 		if fc != "":
 			forms.append(fc)
-	return create(name_c, task_c, forms, shape_c)
+	var t: Thing = create(name_c, task_c, forms, shape_c)
+	# Ids are language-free (spec 9a): "bread" in an English notebook is still "ekmek". A stored
+	# id is kept when it is well formed; otherwise the id comes from the name, as before.
+	if typeof(iv) == TYPE_STRING:
+		var id_c: String = clean(iv)
+		if id_c != "" and id_c.length() <= MAX_NAME and make_id(id_c) == id_c:
+			t.id = id_c
+	return t

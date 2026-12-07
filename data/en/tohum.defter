@@ -1,0 +1,248 @@
+{
+	"author": "Fable",
+	"entries": [
+		{
+			"author": "Fable",
+			"line": "Everyone flinches at their own on a recording; so from the inside it must be something else that is heard.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"=hum",
+					"humm",
+					"hums",
+					"=ear",
+					"ears",
+					"sound"
+				],
+				"id": "mırıltı",
+				"name": "hum",
+				"shape": "dalga",
+				"task": "Cover your ears and hum."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Nobody can tickle themselves, they say; the body knows itself. Here, for a moment, it must not.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"nape",
+					"neck",
+					"=hand",
+					"hands",
+					"water",
+					"touch"
+				],
+				"id": "ense",
+				"name": "nape",
+				"shape": "kavis",
+				"task": "Hold your hand in cold water, then touch the back of your neck with that hand."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "They write that it is long for the bored and short for the glad; nobody has written how long it is on its own.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"wait",
+					"clock",
+					"minute",
+					"durat",
+					"time"
+				],
+				"id": "bekleyiş",
+				"name": "waiting",
+				"shape": "cember",
+				"task": "Without looking at a clock, wait for one minute to pass."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Most was written about the moment it leaves the oven; nobody has told what happens by the time half of it is gone.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"bread",
+					"slice",
+					"bite",
+					"smell",
+					"scent"
+				],
+				"id": "ekmek",
+				"name": "bread",
+				"shape": "somun",
+				"task": "Smell a slice of bread, then eat it; pay attention to the second bite."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Whoever lives this breaks off mid-sentence; everything written about it was written afterwards, sitting down.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"stair",
+					"step",
+					"breath",
+					"climb"
+				],
+				"id": "merdiven",
+				"name": "stairs",
+				"shape": "basamak",
+				"task": "Climb stairs until you are out of breath."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "There is a load carried all day, they say, and it is only noticed once it is put down.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"floor",
+					"ground",
+					"=back",
+					"backs",
+					"=lie",
+					"lies",
+					"lying",
+					"=lay",
+					"laid",
+					"ceiling",
+					"upward"
+				],
+				"id": "zemin",
+				"name": "floor",
+				"shape": "yatay",
+				"task": "Lie on your back on the floor and look up."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Its name means there is nothing there, yet everyone who went in came back with a list.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"silen",
+					"quiet",
+					"listen",
+					"=eye",
+					"eyes"
+				],
+				"id": "sessizlik",
+				"name": "silence",
+				"shape": "aralik",
+				"task": "Close your eyes and only listen for one minute."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "A finger on a stone is known only to the finger; here, they say, the other side knows too.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"living",
+					"alive",
+					"touch",
+					"=cat",
+					"cats",
+					"=dog",
+					"dogs",
+					"leaf",
+					"=leaves"
+				],
+				"id": "canlı",
+				"name": "living",
+				"shape": "kivrim",
+				"task": "Touch something alive: a cat, a dog or a leaf."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Put on a scale it would show nothing, yet even cats find the spot where it falls and lie down there.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"light",
+					"=sun",
+					"sunl",
+					"sunn",
+					"suns",
+					"lamp",
+					"skin"
+				],
+				"id": "ışık",
+				"name": "light",
+				"shape": "huzme",
+				"task": "Stand where light falls on your skin."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Nobody decides to do it; in the morning it comes by itself, and when it ends everyone is said to make the same sound.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"stretch",
+					"body",
+					"bodi"
+				],
+				"id": "gerinme",
+				"name": "stretch",
+				"shape": "yay",
+				"task": "Stretch with your whole body."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "Nobody wrote what comes after the mouth; past some point one cannot follow it, and must only know that it went.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"water",
+					"glass",
+					"drink",
+					"drank",
+					"drunk",
+					"slow",
+					"swallow",
+					"=sip",
+					"sips",
+					"sipp"
+				],
+				"id": "su",
+				"name": "water",
+				"shape": "damla",
+				"task": "Drink a glass of water very slowly."
+			}
+		},
+		{
+			"author": "Fable",
+			"line": "It is written that something long finished goes on a while in the fingers, and then one day comes back somewhere else.",
+			"lived": false,
+			"thing": {
+				"banned": [
+					"peel",
+					"rind",
+					"fruit",
+					"smell",
+					"scent",
+					"orange",
+					"mandarin",
+					"tangerine",
+					"=hand",
+					"hands"
+				],
+				"id": "kabuk",
+				"name": "peel",
+				"shape": "sarmal",
+				"task": "Peel a fruit with your hands; after eating it, smell your hand."
+			}
+		}
+	],
+	"given_thing": null,
+	"id": "fab1e00000000001",
+	"lang": "en",
+	"sealed_at": "2026-12-07T00:00:00",
+	"started_at": "2026-12-07T00:00:00",
+	"version": 1
+}

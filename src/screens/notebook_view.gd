@@ -12,7 +12,8 @@ const TOP: float = 90.0
 const ROW_STEP: float = 1.35
 const ENTRY_GAP: float = 26.0
 ## The sleep line, as printed on the front page (spec 7 "Son: uyumak").
-const SLEEP_NAME: String = "uyumak"
+## Pack key of the last, empty line ("uyumak").
+const SLEEP_NAME: String = "sleep"
 const CARET_BLINK: float = 0.53
 const RULE_ALPHA: float = 0.55
 
@@ -47,7 +48,7 @@ func _ready() -> void:
 			_rules.append(y + TEXT_SIZE * 1.1)
 			y += TEXT_SIZE * ROW_STEP
 		y += ENTRY_GAP
-	y = _name(SLEEP_NAME, y)
+	y = _name(LangPack.text(SLEEP_NAME), y)
 	_rule_y = y + TEXT_SIZE * 1.1
 	_paper = Node2D.new()
 	_paper.draw.connect(_draw_paper)

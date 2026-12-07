@@ -15,9 +15,12 @@ var started_at: String = ""
 var sealed_at: String = ""
 var entries: Array[Entry] = []
 var given_thing: Thing = null
+## Language the lines are written in (spec 9a). A file without it is Turkish.
+var lang: String = LangPack.DEFAULT
 
 
 func _init() -> void:
+	lang = LangPack.current_code()
 	id = Crypto.new().generate_random_bytes(8).hex_encode()
 	started_at = Time.get_datetime_string_from_system(false)
 
@@ -53,16 +56,41 @@ func is_sealed() -> bool:
 func to_dict() -> Dictionary:
 	var arr: Array = []
 	for e in entries:
-		arr.append(e.to_dict())
+		var ed: Dictionary = e.to_dict()
+		_put_lang(ed["thing"], e.thing)
+		arr.append(ed)
+	var gd: Variant = null
+	if given_thing != null:
+		gd = given_thing.to_dict()
+		_put_lang(gd, given_thing)
 	return {
 		"version": version,
 		"id": id,
+		"lang": lang,
 		"author": author,
 		"started_at": started_at,
 		"sealed_at": sealed_at,
 		"entries": arr,
-		"given_thing": given_thing.to_dict() if given_thing != null else null,
+		"given_thing": gd,
 	}
+
+
+## A thing's language is written only when it differs from the notebook's (spec 9a), so a
+## notebook in one language stays byte-identical to the files written before languages.
+func _put_lang(thing_dict: Dictionary, thing: Thing) -> void:
+	if thing.lang != "" and thing.lang != lang:
+		thing_dict["lang"] = thing.lang
+
+
+## The language of a stored thing: its own "lang" field, else the notebook's. "" when the
+## field is there but not a well-formed code (the notebook is refused).
+static func _thing_lang(thing_dict: Variant, notebook_lang: String) -> String:
+	if typeof(thing_dict) != TYPE_DICTIONARY or not (thing_dict as Dictionary).has("lang"):
+		return notebook_lang
+	var lg: Variant = (thing_dict as Dictionary)["lang"]
+	if typeof(lg) != TYPE_STRING or not LangPack.is_valid_code(lg):
+		return ""
+	return lg
 
 
 static func from_dict(d: Variant) -> Notebook:
@@ -79,6 +107,9 @@ static func from_dict(d: Variant) -> Notebook:
 	var st: Variant = dict.get("started_at", "")
 	var se: Variant = dict.get("sealed_at", "")
 	var ents: Variant = dict.get("entries", [])
+	var lg: Variant = dict.get("lang", LangPack.DEFAULT)
+	if typeof(lg) != TYPE_STRING or not LangPack.is_valid_code(lg):
+		return null
 	if typeof(nid) != TYPE_STRING or typeof(au) != TYPE_STRING or typeof(st) != TYPE_STRING \
 			or typeof(se) != TYPE_STRING or typeof(ents) != TYPE_ARRAY:
 		return null
@@ -97,15 +128,22 @@ static func from_dict(d: Variant) -> Notebook:
 	nb.author = author_c
 	nb.started_at = st_c
 	nb.sealed_at = se_c
+	nb.lang = lg
 	for raw in ents_arr:
 		var e: Entry = Entry.from_dict(raw)
 		if e == null:
+			return null
+		e.thing.lang = _thing_lang((raw as Dictionary).get("thing"), nb.lang)
+		if e.thing.lang == "":
 			return null
 		nb.entries.append(e)
 	var gt: Variant = dict.get("given_thing")
 	if gt != null:
 		var t: Thing = Thing.from_dict(gt)
 		if t == null:
+			return null
+		t.lang = _thing_lang(gt, nb.lang)
+		if t.lang == "":
 			return null
 		nb.given_thing = t
 	return nb

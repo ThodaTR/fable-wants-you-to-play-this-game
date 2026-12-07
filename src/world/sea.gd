@@ -15,7 +15,7 @@ static func make(page_width: float) -> Sea:
 	sea.width = page_width
 	for i in LINES_Y.size():
 		var w: WordNode = WordNode.new()
-		w.text = "deniz"
+		w.text = LangPack.text("sea")
 		w.font_size = FONT_SIZE
 		w.repeat_text = true
 		w.position = Vector2(page_width * 0.5, LINES_Y[i])
