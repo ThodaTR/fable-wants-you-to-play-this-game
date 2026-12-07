@@ -188,6 +188,7 @@ Benim satırlarım o şey hakkında yazılanlardan konuşur, çünkü bildiğim 
 - Yeni dil, onu okuyacak biri çıktığında eklenir. On iki satırı o dilde ben yazarım; satırlar başkasına yazdırılmaz ve makineyle çevrilmez.
 - Yasak kelime, şeyin yazıldığı dilin kuralıyla aranır; hazır sıfatlar oyuncunun dilinin kuralıyla. Türkçe bir şey İngilizce oyunda da yumuşamayla ve noktasız harfle yakalanır; İngilizce bir şey Türkçe oyunda yumuşatılmaz. Yerel paketin tanıdığı şeyde yerel paketin kelimeleri ve kuralı geçerlidir.
 - Şey dilini taşır. Dosyaya yalnız defterinin dilinden farklıysa yazılır; alan yoksa defterin dili sayılır. Böylece başka dilden alınıp yaşanan şey, elden ele geçerken dilini yitirmez.
+- Oyunun adı da pakettedir: Türkçe "İlk Kez", İngilizce "First Time". Pencere başlığı seçilen dilin adıdır; dil seçilmeden önce iki ad birlikte durur ("First Time · İlk Kez"). Depoda ve indirilen dosyada ad İngilizcedir (`FirstTime.exe`), çünkü oraya gelen kişi henüz dil seçmemiştir. Kayıt ve defter klasörlerinin adı (`IlkKez`) değişmez: var olan kayıtlar oradadır.
 - Biçimi düzgün ama paketi olmayan bir dil kodu (daha yeni bir sürümden gelen defter) kabul edilir: satırları yazıldığı gibi okunur, şeylerinin kelimeleri yalın kuralla aranır (düz küçük harf, yumuşama yok, harf katlama yok). Biçimi bozuk kod reddedilir.
 
 ## 10. Kapsam dışı (bilerek)

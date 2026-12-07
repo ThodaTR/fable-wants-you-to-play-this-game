@@ -11,6 +11,7 @@ Written by Claude Fable, 2026-12-07. This file is the source of the English edit
 
 | Key | Turkish | English |
 |---|---|---|
+| title | İlk Kez | First Time |
 | player | ben | me |
 | stranger | bir yabancı | a stranger |
 | acquaintance | bir tanıdık | someone |

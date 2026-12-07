@@ -75,6 +75,8 @@ func _ready() -> void:
 
 ## The first launch (spec 9a): the language, then the town in it.
 func _choose_language() -> void:
+	# No language yet: every pack's name for the game (the project name, spec 9a).
+	get_window().title = String(ProjectSettings.get_setting("application/config/name"))
 	language = LanguageScreen.new()
 	language.chosen.connect(func(code: String) -> void:
 		save.choose_lang(code)
@@ -87,6 +89,7 @@ func _choose_language() -> void:
 
 
 func _start() -> void:
+	get_window().title = LangPack.text("title")
 	debug.apply_state(save)
 	ending = Ending.new(save.state)
 	ending.load_dict(save.ending)
@@ -330,9 +333,10 @@ func _save() -> Error:
 func debug_state() -> Dictionary:
 	if page == null:
 		return {"screen": "language" if language != null else "", "langs": language.debug_points() if language != null else {},
-				"lang": save.lang if save != null else ""}
+				"lang": save.lang if save != null else "", "title": get_window().title}
 	var d: Dictionary = page.debug_state()
 	d["lang"] = save.lang
+	d["title"] = get_window().title
 	d["phase"] = Round.Phase.keys()[game_round.phase]
 	var screen: String = "page"
 	if task_screen != null:
