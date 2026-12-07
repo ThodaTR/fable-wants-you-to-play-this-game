@@ -16,6 +16,7 @@ extends RefCounted
 ##   --export=<dir>    where the sealed notebook is exported (never the real Documents folder)
 ##   --lang=<code>     language of a new save (skips the language choice); in-memory runs
 ##                     without it are Turkish
+##   --dump-sounds=<dir>  write every sound variant as WAV + sounds.json (measurements), quit
 
 var active: bool = false
 var data_dir: String = ""
@@ -34,6 +35,7 @@ var lock: float = -1.0
 var check_contrast: bool = false
 var export_dir: String = ""
 var lang: String = ""
+var dump_sounds: String = ""
 
 
 static func from_cmdline() -> DebugArgs:
@@ -62,6 +64,7 @@ static func from_cmdline() -> DebugArgs:
 			"--check-contrast": d.check_contrast = true
 			"--export": d.export_dir = value
 			"--lang": d.lang = value
+			"--dump-sounds": d.dump_sounds = value
 			_:
 				push_warning("unknown debug switch: %s" % arg)
 				continue

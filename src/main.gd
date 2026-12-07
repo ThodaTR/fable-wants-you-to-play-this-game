@@ -37,6 +37,7 @@ var notebook_view: NotebookView = null
 var message: MessageScreen = null
 var language: LanguageScreen = null
 var exporter: Exporter = null
+var sound: SoundPlayer = null
 ## What the end of the day is doing now (debug_state): "", "asked", "named", "sleeping",
 ## "notebook", "naming", "exported".
 var end_step: String = ""
@@ -45,6 +46,13 @@ var exported: PackedStringArray = PackedStringArray()
 
 func _ready() -> void:
 	debug = DebugArgs.from_cmdline()
+	if debug.dump_sounds != "":
+		var err: Error = SoundDump.dump(debug.dump_sounds)
+		print("SOUNDS %s %s" % [debug.dump_sounds, error_string(err)])
+		get_tree().quit(0 if err == OK else 1)
+		return
+	sound = SoundPlayer.new()
+	add_child(sound)
 	if debug.check_contrast:
 		var low: Array = ClockPalette.lowest_contrast()
 		print("CONTRAST lowest %.2f at %.2f h (minimum %.1f)" % [low[0], low[1], ClockPalette.MIN_CONTRAST])
@@ -130,6 +138,8 @@ func _open_writing() -> void:
 	_save() # the lock may have restarted on a clock that went back
 	task_screen.queue_free()
 	task_screen = null
+	SoundPlayer.hush(false) # the task screen's silence ends with the pen (spec 3c)
+	SoundPlayer.cue("page")
 	writing = WritingScreen.new()
 	writing.setup(game_round.entry)
 	writing.written.connect(_on_written)
@@ -144,6 +154,7 @@ func _on_written(text: String) -> void:
 	writing.queue_free()
 	writing = null
 	_show_page()
+	SoundPlayer.cue("page")
 	page.on_lived(thing_id, FILL_SECONDS)
 
 
@@ -194,6 +205,7 @@ func _go_to_sleep(to: Stranger) -> void:
 func _show_notebook() -> void:
 	end_step = "notebook"
 	_hide_page()
+	SoundPlayer.cue("page")
 	notebook_view = NotebookView.new()
 	notebook_view.setup(save.state.current)
 	add_child(notebook_view)
@@ -223,6 +235,7 @@ func _open_naming() -> void:
 func _on_owner(typed: String) -> void:
 	var owner: String = ending.seal(typed)
 	_save()
+	SoundPlayer.cue("fill") # the notebook is sealed (spec 3c)
 	var dir: String = debug.export_to(OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS).path_join(EXPORT_FOLDER))
 	var where: String = dir
 	if dir != "":
@@ -285,7 +298,12 @@ func _ask(prompt: String, limit: int, answer: Callable) -> void:
 		question.queue_free()
 		question = null
 		_show_page()
-		answer.call(text))
+		answer.call(text)
+		# back to the town (the next question makes its own sound; the owner's name leads to
+		# the seal and the message, not the town)
+		if question == null and end_step != "naming":
+			SoundPlayer.cue("page"))
+	SoundPlayer.cue("page")
 	add_child(question)
 
 
@@ -342,6 +360,8 @@ func debug_state() -> Dictionary:
 	d["lived"] = save.state.lived_ids.size()
 	d["entries"] = save.state.current.entries.size()
 	d["pen"] = task_screen != null and task_screen.pen_visible()
+	d["silence"] = sound != null and sound.silenced
+	d["sound_events"] = sound.events.size() if sound != null else 0
 	d["since_task"] = snappedf(Time.get_unix_time_from_system() - game_round.task_started, 0.1) if game_round.task_started >= 0.0 else -1.0
 	if writing != null:
 		d.merge(writing.debug_state())

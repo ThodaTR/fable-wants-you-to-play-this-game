@@ -100,6 +100,7 @@ func _physics_process(delta: float) -> void:
 		if _since_dot >= DOT_SPACING:
 			_since_dot = 0.0
 			_drop_dot()
+			SoundPlayer.cue("step") # one footprint, one step (spec 3c); strangers make none
 	else:
 		still_seconds += delta
 	_age_dots(delta)

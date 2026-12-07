@@ -11,6 +11,8 @@ const SLOW_INSIDE: float = 0.5
 const SHOT_DELAY: float = 1.5
 ## Strangers from a dropped notebook walk in at this speed (px/s).
 const WALK_IN_SPEED: float = 260.0
+## "aralanma" plays at most this often, however many words start to part.
+const PART_SOUND_GAP: float = 0.35
 
 @onready var walker: Walker = $Walker
 @onready var camera: Camera2D = $Walker/Camera
@@ -26,6 +28,7 @@ var hint: FirstHint = null
 var inside: Calligram = null
 
 var _debug: DebugArgs = null
+var _since_part: float = PART_SOUND_GAP
 
 
 func setup(the_save: SaveData, debug: DebugArgs, the_round: Round, the_ending: Ending = null) -> void:
@@ -69,8 +72,15 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var p: Vector2 = walker.global_position
+	var parting: bool = false
 	for c in town.all_groups():
-		c.update_parting(p, delta)
+		# strangers part too, without a sound: they have no voice (spec 3c)
+		var started: bool = c.update_parting(p, delta)
+		parting = parting or (started and not (c is Stranger))
+	_since_part += delta
+	if parting and _since_part >= PART_SOUND_GAP:
+		_since_part = 0.0
+		SoundPlayer.cue("part") # a hollow word starts to part around "ben" (spec 3c)
 	inside = null
 	for c in town.calligrams:
 		if c.is_filled() and c.touches(p):
@@ -106,6 +116,7 @@ func on_lived(thing_id: String, seconds: float) -> void:
 	if c != null:
 		c.set_lived(true, seconds)
 	walker.grow_ink(save.lived_count(_town_things()), seconds)
+	SoundPlayer.cue("fill") # the thing and "ben" fill together: one breath (spec 3c)
 	round_view.finish(thing_id)
 
 

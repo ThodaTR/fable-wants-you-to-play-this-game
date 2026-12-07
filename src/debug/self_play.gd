@@ -10,12 +10,13 @@ extends Node
 ##   type <text>  type characters, "_" for a space (unicode key events) | pen  click the pen on the task screen
 ##   drop <path>  drop a file on the window | exported <i> <png>  copy the i-th exported file
 ##   lang <code>  click a language's name on the first-launch screen
-## Keys: left right up down w a s d enter space escape.
+##   sounds <label>  print the sound events (SoundPlayer.events) since the last `sounds`
+## Keys: left right up down w a s d enter space escape backspace.
 
 const KEYS: Dictionary = {
 	"left": KEY_LEFT, "right": KEY_RIGHT, "up": KEY_UP, "down": KEY_DOWN,
 	"w": KEY_W, "a": KEY_A, "s": KEY_S, "d": KEY_D,
-	"enter": KEY_ENTER, "space": KEY_SPACE, "escape": KEY_ESCAPE,
+	"enter": KEY_ENTER, "space": KEY_SPACE, "escape": KEY_ESCAPE, "backspace": KEY_BACKSPACE,
 }
 const TYPE_GAP: float = 0.06
 
@@ -29,6 +30,7 @@ const GROUP: StringName = &"self_play"
 var main: Main = null
 var script_path: String = ""
 var _stopped: bool = false
+var _sounds_seen: int = 0
 
 
 ## Starts the script once per run (under `main`, so it lives through the language choice).
@@ -119,6 +121,10 @@ func _run() -> void:
 					var xy: Variant = main.language.debug_points().get(a[1])
 					if xy != null:
 						_click(Vector2(xy[0], xy[1]))
+			"sounds":
+				var ev: Array = main.sound.events.slice(_sounds_seen) if main.sound != null else []
+				_sounds_seen += ev.size()
+				print("SELFPLAY sounds %s %s" % [a[1] if a.size() > 1 else "-", JSON.stringify(ev)])
 			"pen":
 				if main.task_screen != null:
 					_click(main.task_screen.pen_point())

@@ -13,6 +13,7 @@ const SUITES: Array[String] = [
 	"res://tests/test_writing_line.gd",
 	"res://tests/test_ending.gd",
 	"res://tests/test_lang.gd",
+	"res://tests/test_sound.gd",
 ]
 
 var passed: int = 0
@@ -29,7 +30,8 @@ func eq(label: String, expected: Variant, actual: Variant) -> void:
 func ok(label: String, cond: bool) -> void:
 	eq(label, true, cond)
 
-func _init() -> void:
+func _initialize() -> void:
+	await process_frame # the root must be inside the tree before suites build nodes (test_sound)
 	DirAccess.make_dir_recursive_absolute("user://test-tmp")
 	for path in SUITES:
 		current = path.get_file()
@@ -39,7 +41,7 @@ func _init() -> void:
 			print("FAIL [%s] could not load suite" % current)
 			continue
 		var inst: Object = scr.new()
-		inst.run(self)
+		await inst.run(self)
 	_rm_rf(ProjectSettings.globalize_path("user://test-tmp"))
 	print("PASS %d / FAIL %d" % [passed, failed])
 	quit(0 if failed == 0 else 1)

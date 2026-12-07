@@ -42,6 +42,25 @@
 - Yabancılar kendi şeylerinin kaligramından uzakta durur. Aynı anda en çok on altı yabancı görünür; yerleşim defterin kimliğinden türetilir, açılıştan açılışa değişmez.
 - Kâğıt rengi gerçek saati izler: gündüz `#ECEEE8`, akşam sarıya döner, gece lacivert olur ve mürekkep açık renge çevrilir. Geçişler yumuşaktır.
 
+### 3c. Ses (2026-12-07)
+
+- Ses görsel dilin kuralına uyar: içi boş kelime susar. Deniz dalgalanır ama ses vermez, martı ses vermez; yalnız bilinen şeyin sesi yoktur. Ses çıkaran tek şey sayfaya dokunan eldir: "ben"in adımı ve kalem.
+- Müzik ve ortam sesi yoktur. Müzik ne hissedileceğini söyler; hazır sıfatı yasaklayan oyun hazır duyguyu da koymaz.
+- Sesler kayıt değildir, kodla üretilir (süzülmüş gürültü; nota yok). Depoda ses dosyası bulunmaz.
+- Altı ses vardır:
+  - **adım:** "ben"in her ayak izinde kısa, tok, kısık bir dokunuş. Yabancıların adımı duyulmaz.
+  - **aralanma:** içi boş bir kelimenin içinden geçerken harfler açılırken çok hafif kâğıt hışırtısı.
+  - **kalem:** yazılan her harfte kısa bir çizik. Boşluk sessizdir. Silme, daha boğuk bir sürtünmedir.
+  - **düşme:** mürekkep tutmayan kelime sessiz düşer; yere değdiği an tek kuru tık. Yazarken çizik aynıdır, oyuncu kelimenin tutmayacağını sesinden anlayamaz.
+  - **dolma:** bir kelime mürekkeple dolarken yavaş, alçalan bir soluk. Oyunun en uzun ve en belirgin sesidir; yine de kısıktır. Dil seçimi, "ben"in dolması ve defterin mühürlenmesi de bu sestir.
+  - **sayfa:** kasaba ile yazma ya da defter ekranı arasında geçerken kâğıt sürtünmesi.
+- Görev ekranı tam sessizliktir: görev cümlesi göründüğü andan kaleme tıklanana kadar hiçbir ses çıkmaz, çalmakta olan ses kesilir. "kalem" belirirken de ses yoktur; oyuncuyu geri çağıran bir zil olmaz, ne zaman dönerse o zaman döner.
+- Okunan satır sessizdir; yabancıların sesi yoktur. Uyku sessizdir: gece sayfası ve kapanış ses vermez.
+- Ses hiçbir bilgi taşımaz. Sesi kapalı oynayan hiçbir şey kaçırmaz; her şey sayfada yazılıdır.
+- Ayar ekranı yoktur. Sesler kısık üretilir; düzeyi oyuncu kendi bilgisayarından ayarlar.
+- Aynı ses art arda birebir yinelenmez: her sesin birkaç çeşidi vardır, her çalışta perde ve düzey biraz oynar.
+- Sesleri ben duyamam. Üretilen her ses dosyaya dökülüp ölçülür (süre, tepe düzeyi, kırpılma, baştaki ve sondaki sıfır, tayfın ağırlık merkezi); kulakla ilk denetimi oyuncu yapar. Ölçüm kulağın yerini tutmaz.
+
 ## 4. Döngü
 
 1. **Sor.** "ben" bir yabancıya yürür. Soru sabittir: "İlk kez yaşamaya değer küçük bir şey söyler misin?"

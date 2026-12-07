@@ -62,6 +62,8 @@ func _homes(r: Round) -> Array:
 
 
 func _rm_dir(dir: String) -> void:
+	if not DirAccess.dir_exists_absolute(dir):
+		return
 	for f in DirAccess.get_files_at(dir):
 		DirAccess.remove_absolute(dir.path_join(f))
 	for sub in DirAccess.get_directories_at(dir):

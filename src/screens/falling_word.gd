@@ -31,4 +31,5 @@ func _ready() -> void:
 	t.tween_property(self, "position:y", position.y + FALL_PX, FALL_SECONDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	t.parallel().tween_property(self, "rotation", tilt, FALL_SECONDS)
 	t.parallel().tween_property(self, "modulate:a", 0.0, FALL_SECONDS).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void: SoundPlayer.cue("fall")) # silent fall, one tick where it lands (spec 3c)
 	t.tween_callback(queue_free)

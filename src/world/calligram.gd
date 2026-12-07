@@ -43,17 +43,22 @@ func touches(global_point: Vector2, extra: float = 0.0) -> bool:
 
 
 ## Letters near the point move aside and settle back when it has gone. Filled letters give
-## way reluctantly: half as far as hollow ones (spec 3a).
-func update_parting(global_point: Vector2, delta: float) -> void:
+## way reluctantly: half as far as hollow ones (spec 3a). True when a hollow word starts to
+## part in this call (it was at rest).
+func update_parting(global_point: Vector2, delta: float) -> bool:
+	var started: bool = false
 	for w in words:
 		var local: Vector2 = w.to_local(global_point)
 		if w.touches(local, PART_REACH):
 			var most: float = FILLED_PART if w.fill >= 0.5 else 1.0
+			if w.part_amount == 0.0 and w.fill < 0.5:
+				started = true
 			w.part_point = local
 			var rate: float = PART_IN if w.part_amount < most else PART_OUT
 			w.part_amount = move_toward(w.part_amount, most, rate * delta)
 		elif w.part_amount > 0.0:
 			w.part_amount = move_toward(w.part_amount, 0.0, PART_OUT * delta)
+	return started
 
 
 func global_bounds() -> Rect2:

@@ -37,7 +37,10 @@ func setup(the_round: Round) -> void:
 func _ready() -> void:
 	layer = 10
 	var view: Vector2 = get_viewport().get_visible_rect().size
-	var thing: Thing = game_round.entry.thing
+	# Total silence from the moment the task sentence appears until the pen is clicked
+	# (spec 3c): what is playing stops; the pen appears without a sound.
+	SoundPlayer.hush(true)
+	var thing: Thing = LangPack.local(game_round.entry.thing)
 	_name = WordNode.new()
 	_name.text = thing.name
 	_name.font_size = NAME_SIZE
@@ -58,6 +61,12 @@ func _ready() -> void:
 	var t: Tween = create_tween()
 	t.tween_interval(SENTENCE_SECONDS)
 	t.tween_property(_sentence, "modulate:a", 0.0, SENTENCE_FADE)
+
+
+## A task screen that goes away without its pen being clicked (the game closing) lifts the
+## silence too; the pen click lifts it in Main before the writing screen opens.
+func _exit_tree() -> void:
+	SoundPlayer.hush(false)
 
 
 func _process(delta: float) -> void:

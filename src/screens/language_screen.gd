@@ -54,6 +54,7 @@ func _input(event: InputEvent) -> void:
 
 func _pick(i: int) -> void:
 	_done = true
+	SoundPlayer.cue("fill") # the chosen name fills (spec 3c)
 	var t: Tween = create_tween()
 	t.tween_property(words[i], "fill", 1.0, FILL_SECONDS)
 	t.tween_interval(AFTER_FILL)

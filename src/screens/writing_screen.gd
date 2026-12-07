@@ -121,7 +121,9 @@ func _process(delta: float) -> void:
 func _on_text_changed(new_text: String) -> void:
 	_fade_where()
 	var caret: int = _edit.caret_column
+	var before: String = line.text
 	var drops: Array[Dictionary] = line.input(new_text)
+	_scratch(before, new_text, caret, line.text != before or not drops.is_empty())
 	_drop(drops, new_text)
 	if line.text != new_text:
 		_edit.text = line.text
@@ -152,6 +154,17 @@ func _on_submitted(_submitted: String) -> void:
 	var t: Tween = create_tween()
 	t.tween_interval(LEAVE_DELAY if not line.last_drops.is_empty() else 0.3)
 	t.tween_callback(func() -> void: written.emit(text))
+
+
+## The pen (spec 3c): a scratch for each accepted letter, nothing for a space, a duller rub
+## when something is erased. A word that will not hold sounds the same while it is written.
+func _scratch(before: String, typed: String, caret: int, accepted: bool) -> void:
+	if typed.length() < before.length():
+		SoundPlayer.cue("erase")
+	elif typed.length() > before.length() and accepted:
+		var ch: String = typed.substr(clampi(caret - 1, 0, typed.length() - 1), 1)
+		if ch.strip_edges() != "" and not WritingLine.is_zero_width(ch.unicode_at(0)):
+			SoundPlayer.cue("pen")
 
 
 func _fade_where() -> void:
